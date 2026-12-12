@@ -1,16 +1,43 @@
 {
-  "nom": "Tinkou",
+  "nom": "Tinko",
   "logo": "/uploads/logo.jpg",
   "menu": [
-    { "texte": "☀️ Le Club d'été ☀️", "lien": "https://www.tinkou.ch/le-club-d-ete/" },
-    { "texte": "Les Ateliers pour tous", "lien": "https://www.tinkou.ch/les-ateliers-pour-tous/" },
-    { "texte": "Le Jardin d'enfants Tinkou", "lien": "https://www.tinkou.ch/le-jardin-d-enfants-tinkou/" },
-    { "texte": "La Halte-jeux : le répit parental", "lien": "https://www.tinkou.ch/la-halte-jeux-le-repit-parental/" },
-    { "texte": "Événements", "lien": "https://www.tinkou.ch/evenements/" },
-    { "texte": "Bons cadeaux", "lien": "https://www.tinkou.ch/bons-cadeaux/" },
-    { "texte": "A propos", "lien": "https://www.tinkou.ch/a-propos/" },
-    { "texte": "Infos pratiques", "lien": "https://www.tinkou.ch/infos-pratiques/" },
-    { "texte": "L'association Tinkou", "lien": "https://www.tinkou.ch/l-association-tinkou/" }
+    {
+      "texte": "☀️ Le Club d'été ☀️",
+      "lien": "https://www.tinkou.ch/le-club-d-ete/"
+    },
+    {
+      "texte": "Les Ateliers pour tous",
+      "lien": "https://www.tinkou.ch/les-ateliers-pour-tous/"
+    },
+    {
+      "texte": "Le Jardin d'enfants Tinkou",
+      "lien": "https://www.tinkou.ch/le-jardin-d-enfants-tinkou/"
+    },
+    {
+      "texte": "La Halte-jeux : le répit parental",
+      "lien": "https://www.tinkou.ch/la-halte-jeux-le-repit-parental/"
+    },
+    {
+      "texte": "Événements",
+      "lien": "https://www.tinkou.ch/evenements/"
+    },
+    {
+      "texte": "Bons cadeaux",
+      "lien": "https://www.tinkou.ch/bons-cadeaux/"
+    },
+    {
+      "texte": "A propos",
+      "lien": "https://www.tinkou.ch/a-propos/"
+    },
+    {
+      "texte": "Infos pratiques",
+      "lien": "https://www.tinkou.ch/infos-pratiques/"
+    },
+    {
+      "texte": "L'association Tinkou",
+      "lien": "https://www.tinkou.ch/l-association-tinkou/"
+    }
   ],
   "adresse": "Rue de la Pelouse 2, 1950 Sion",
   "telephone": "078 667 08 32",
