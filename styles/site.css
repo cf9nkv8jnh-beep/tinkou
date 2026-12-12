@@ -466,3 +466,23 @@ main .riche li{line-height:1.5}
   .reseaux{margin-right:0}
 }
 @media (max-width:760px){.equipe .cartes{grid-template-columns:1fr}.equipe .carte img{max-width:268px}}
+
+/* Apparition en fondu au défilement */
+.fondu{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.fondu.visible{opacity:1;transform:none}
+.bord-a-bord .texte-photo img.fondu{transform:none}
+
+/* Menu : 3e niveau (intervenants) qui s'ouvre à droite, sans retour à la ligne */
+@media (min-width:761px){
+  .deroulant{border-radius:5px;min-width:0;white-space:nowrap}
+  .deroulant li>a{white-space:nowrap}
+  .deroulant .niveau3{top:-10px;left:100%;margin-left:0;max-height:min(70vh,620px);overflow-y:auto}
+  .deroulant .niveau3::before{display:none}
+}
+/* Menu téléphone : sous-menus sans fond, en retrait */
+@media (max-width:760px){
+  .menu .deroulant{background:transparent;border-radius:0;padding:0 0 0 16px;box-shadow:none}
+  .menu>ul>li>a{padding:0;line-height:40px}
+  .menu>ul>li>a::before{display:none}
+  .menu .deroulant li>a{line-height:1.4;padding:6px 0;white-space:normal}
+}
