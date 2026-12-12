@@ -234,3 +234,26 @@ h3{font-size:clamp(1.2rem,1.8vw,1.5rem)}
 .moyen{max-width:68rem}
 .bord-a-bord.photo-entiere .texte-photo img{object-fit:contain;padding:clamp(1.5rem,3vw,3rem)}
 .espaces .carte{min-height:12.5rem}
+
+/* Formulaire en étapes (retour d'expérience) */
+.questionnaire h2{font-size:clamp(1.6rem,2.6vw,2.3rem)}
+.intro-q{font-size:1.15rem;margin-bottom:2.5rem}
+.q-carte{color:var(--texte);padding:clamp(2rem,5vw,4rem) clamp(1.5rem,5vw,4rem) 2.5rem}
+.q-progression{display:flex;align-items:center;gap:2rem;font-size:1.15rem;margin-bottom:.8rem}
+.q-barre{flex:1;height:5px;border-radius:5px;background:rgba(0,0,0,.18);overflow:hidden}
+.q-barre span{display:block;height:100%;background:var(--texte);border-radius:5px;transition:width .3s}
+.q-carte fieldset{border:0;margin:0;padding:0}
+.q-carte legend{font-size:1.15rem;padding:0;margin-bottom:1.6rem}
+.q-option{display:flex;align-items:center;gap:1.2rem;padding:1rem .3rem;font-size:1.15rem;cursor:pointer}
+.q-option input{appearance:none;-webkit-appearance:none;width:1.3rem;height:1.3rem;margin:0;border:2.5px solid var(--texte);border-radius:5px;flex:none;cursor:pointer;display:grid;place-content:center}
+.q-option input[type=radio]{border-radius:50%}
+.q-option input:checked::after{content:"";width:.6rem;height:.6rem;background:var(--texte);border-radius:2px}
+.q-option input[type=radio]:checked::after{border-radius:50%}
+.q-carte textarea,.q-ligne{width:100%;font:inherit;padding:.9rem 1rem;border:0;border-radius:8px;background:rgba(255,255,255,.85);color:var(--texte)}
+.q-notes{display:flex;gap:.4rem}
+.q-notes button{background:none;border:0;font-size:2.4rem;cursor:pointer;color:rgba(0,0,0,.25);padding:0 .1rem}
+.q-notes button.plein{color:#fff}
+.q-merci{font-size:1.3rem;text-align:center;margin:2rem 0}
+.q-erreur{color:#5a1a1a;font-weight:700}
+.fleches button:disabled{opacity:.5;cursor:default}
+.q-carte .fleches .prec{border-color:rgba(255,255,255,.55);color:rgba(255,255,255,.8)}

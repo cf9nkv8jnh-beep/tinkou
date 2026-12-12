@@ -1,6 +1,7 @@
 import { tinaField } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { img, lienSite } from "../lib/chemin";
+import Questionnaire from "./Questionnaire";
 
 // Couleurs de fond proposées dans Tina (réglables dans « Réglages du site »)
 const FONDS: Record<string, string> = {
@@ -181,6 +182,7 @@ export default function Sections({ sections }: { sections: any[] }) {
       {(sections || []).map((s, i) => {
         if (!s) return null;
         const t = s.__typename?.split("Sections").pop()?.toLowerCase();
+        if (t === "questionnaire") return <div key={i} data-tina-field={tinaField(s)}><Questionnaire s={s} style={fond(s, "sable")} /></div>;
         const C = t === "centre" ? Centre : t === "texte" ? Texte : t === "video" ? Video : t === "galerie" ? Galerie : t === "espaces" ? Espaces : t === "temoignages" ? Temoignages : t === "integration" ? Integration : null;
         return C ? <div key={i} data-tina-field={tinaField(s)}><C s={s} /></div> : null;
       })}

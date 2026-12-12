@@ -126,6 +126,35 @@ const video: Template = {
   ],
 };
 
+const questionnaire: Template = {
+  name: "questionnaire",
+  label: "Formulaire en étapes (retour d'expérience)",
+  ui: { itemProps: (i) => ({ label: "Formulaire : " + (i?.titre || "") }) },
+  fields: [
+    { type: "string", name: "titre", label: "Titre" },
+    { type: "rich-text", name: "intro", label: "Introduction" },
+    { type: "object", name: "questions", label: "Questions (une par étape, faites glisser pour changer l'ordre)", list: true,
+      ui: { itemProps: (i) => ({ label: i?.question }), defaultItem: { question: "Nouvelle question", type: "cases" } },
+      fields: [
+        { type: "string", name: "question", label: "Question" },
+        { type: "string", name: "type", label: "Type de réponse", options: [
+          { value: "cases", label: "Cases à cocher (plusieurs réponses)" },
+          { value: "choix", label: "Choix unique" },
+          { value: "note", label: "Note de 1 à 5 étoiles" },
+          { value: "texte", label: "Texte libre (plusieurs lignes)" },
+          { value: "ligne", label: "Texte court (nom, e-mail…)" },
+        ] },
+        { type: "string", name: "options", label: "Choix proposés", list: true },
+        { type: "boolean", name: "obligatoire", label: "Réponse obligatoire" },
+      ] },
+    { type: "string", name: "email_reception", label: "E-mail qui reçoit les réponses", description: "Au premier envoi, un e-mail de confirmation arrive à cette adresse : cliquer sur le lien pour activer. Vide = rien n'est envoyé (aperçu)." },
+    { type: "string", name: "sujet_email", label: "Sujet de l'e-mail reçu" },
+    { type: "string", name: "merci", label: "Message affiché après l'envoi", ui: { component: "textarea" } },
+    { type: "string", name: "couleur_carte", label: "Couleur du cadre", options: couleurs },
+    ...apparence,
+  ],
+};
+
 export default defineConfig({
   branch: process.env.GITHUB_BRANCH || process.env.HEAD || "main",
   clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID || null,
@@ -145,7 +174,7 @@ export default defineConfig({
         fields: [
           { type: "string", name: "title", label: "Titre (onglet du navigateur)", isTitle: true, required: true },
           { type: "string", name: "description", label: "Description pour Google", ui: { component: "textarea" } },
-          { type: "object", name: "sections", label: "Sections (faites glisser pour changer l'ordre)", list: true, templates: [centre, texte, espaces, galerie, temoignages, integration, video] },
+          { type: "object", name: "sections", label: "Sections (faites glisser pour changer l'ordre)", list: true, templates: [centre, texte, espaces, galerie, temoignages, integration, video, questionnaire] },
         ],
       },
       {

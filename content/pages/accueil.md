@@ -83,5 +83,46 @@ sections:
   couleur_fond: sable-clair
   _template: texte
   taille_titre: grand
+- _template: questionnaire
+  titre: 'Retour d''expérience : votre avis compte !'
+  intro: Vous avez essayé Tinkou ? Dites-nous comment cela s'est passé. Votre retour nous aide à nous améliorer et nous encourage. Merci !
+  questions:
+  - question: À quelle activité avez-vous participé ?
+    type: cases
+    options:
+    - Un atelier pour enfant
+    - Un atelier parent-enfant
+    - Un atelier/cours pour adulte
+    - Jardin d'enfants
+    - Halte-jeux
+    - Un événement
+  - question: Comment avez-vous connu Tinkou ?
+    type: cases
+    options:
+    - Bouche-à-oreille
+    - Instagram
+    - Facebook
+    - Google
+    - Flyer ou affiche
+    - Autre
+  - question: Quelle note donneriez-vous à votre expérience ?
+    type: note
+  - question: Qu'avez-vous le plus apprécié ?
+    type: texte
+  - question: Que pourrions-nous améliorer ?
+    type: texte
+  - question: Recommanderiez-vous Tinkou à vos proches ?
+    type: choix
+    options:
+    - Oui, sans hésiter
+    - Peut-être
+    - Non
+  - question: Votre prénom ou e-mail (facultatif)
+    type: ligne
+  email_reception: ''
+  sujet_email: Nouveau retour d'expérience Tinkou
+  merci: Merci beaucoup pour votre retour !
+  couleur_fond: sable
+  couleur_carte: brun
 ---
 
