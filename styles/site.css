@@ -553,3 +553,4 @@ main section .carte-titre{display:table;margin-left:var(--ul-marge,auto);margin-
 @media (max-width:760px){.manuscrit-dessin{width:28%}.manuscrit-sous{margin-bottom:24px}}
 .marque img{height:52px;max-height:none;width:auto;display:block}
 .marque{margin-right:20px}.marque img{height:60px}
+.marque img{height:44px;mix-blend-mode:normal}
