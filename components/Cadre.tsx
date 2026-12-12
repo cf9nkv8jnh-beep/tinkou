@@ -74,9 +74,14 @@ export default function Cadre({ r, titre, description, children, pages }: any) {
             {r.instagram && <a href={r.instagram} aria-label="Instagram" data-tina-field={tinaField(r, "instagram")}>{ICONE_IG}</a>}
           </div>
         </nav>
+        {r.logo_droite && (
+          <a className="logo-droite" href={img("/")} aria-label={"Accueil " + (r.nom || "")} data-tina-field={tinaField(r, "logo_droite")}>
+            <img src={img(r.logo_droite)} alt={r.nom} />
+          </a>
+        )}
       </header>
       <main>{children}</main>
-      <footer className={"pied" + (r.motif_pied ? " avec-motif" : "")} style={r.motif_pied ? { backgroundImage: `url(${img("/uploads/motif-fleurs.png")}),url(${img("/uploads/motif-fleurs.png")})` } : undefined}>
+      <footer className={"pied" + (r.motif_pied ? " avec-motif" : "")} style={r.motif_pied ? { backgroundImage: `url(${img("/uploads/motif-fleurs.png")}),url(${img("/uploads/motif-fleurs-2.png")})` } : undefined}>
         <div className="pied-reseaux">
           {r.facebook && <a href={r.facebook} aria-label="Facebook" data-tina-field={tinaField(r, "facebook")}>{ICONE_FB}</a>}
           {r.instagram && <a href={r.instagram} aria-label="Instagram" data-tina-field={tinaField(r, "instagram")}>{ICONE_IG}</a>}

@@ -6,6 +6,10 @@ sections:
   motif: true
   image: /uploads/379830458.jpg
   largeur_image: 96
+  manuscrit_actif: true
+  titre_manuscrit: Tinkou
+  image_manuscrit: /uploads/logo-maison.jpg
+  sous_titre_manuscrit: Ateliers & jardin d’enfants
   texte: 'Deux espaces dans un lieu de rencontre,\
 
     de ressources, de partage et d’accompagnement\

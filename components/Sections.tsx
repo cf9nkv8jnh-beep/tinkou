@@ -13,7 +13,7 @@ const FONDS: Record<string, string> = {
   brun: "var(--brun)",
 };
 const ALIGNE: Record<string, any> = { centre: { "--aligne": "center", "--ul-marge": "auto" }, gauche: { "--aligne": "left", "--ul-marge": "0" } };
-const MOTIF = () => { const m = `url(${img("/uploads/motif-fleurs.png")})`; return { backgroundImage: `${m},${m}`, backgroundRepeat: "no-repeat", backgroundPosition: "left -90px top -70px, right -90px bottom -70px", backgroundSize: "380px auto" }; };
+const MOTIF = () => ({ backgroundImage: `url(${img("/uploads/motif-fleurs.png")}),url(${img("/uploads/motif-fleurs-2.png")})`, backgroundRepeat: "no-repeat", backgroundPosition: "left top, right bottom", backgroundSize: "clamp(160px, 24vw, 340px) auto" });
 const fond = (s: any, defaut = "blanc") => ({ backgroundColor: FONDS[s.couleur_fond || (s.fond_colore ? "sable-clair" : defaut)] || FONDS.blanc, ...(s.motif ? MOTIF() : {}), ...(ALIGNE[s.alignement] || {}) } as any);
 const classeTitre = (s: any) => (s.taille_titre === "grand" ? " titre-grand" : s.taille_titre === "petit" ? " titre-petit" : "");
 const Riche = ({ o, champ, className = "" }: { o: any; champ: string; className?: string }) =>
@@ -29,6 +29,24 @@ function Boutons({ s, className = "" }: { s: any; className?: string }) {
   );
 }
 
+// Titre écrit à la main (animation), à côté du dessin du logo
+function TitreManuscrit({ s }: { s: any }) {
+  const t = String(s.titre_manuscrit);
+  const w = Math.max(320, t.length * 95 + 60);
+  return (
+    <div className="manuscrit" style={{ maxWidth: "min(100%, " + (s.largeur_image || 100) * 7.3 + "px)" }}>
+      {s.image_manuscrit && <img className="manuscrit-dessin" src={img(s.image_manuscrit)} alt="" data-tina-field={tinaField(s, "image_manuscrit")} />}
+      <div className="manuscrit-texte">
+        <svg viewBox={`0 0 ${w} 230`} role="img" aria-label={t} data-tina-field={tinaField(s, "titre_manuscrit")}>
+          <defs><clipPath id="manuscrit-clip"><rect className="manuscrit-rideau" x="0" y="0" width={w} height="230" /></clipPath></defs>
+          <text x="20" y="165" clipPath="url(#manuscrit-clip)">{t}</text>
+        </svg>
+        {s.sous_titre_manuscrit && <p className="manuscrit-sous" data-tina-field={tinaField(s, "sous_titre_manuscrit")}>{s.sous_titre_manuscrit}</p>}
+      </div>
+    </div>
+  );
+}
+
 // Colonne centrée : texte du haut, image, texte, boutons (bloc « About 4 » de Jimdo)
 function Centre({ s }: { s: any }) {
   return (
@@ -36,7 +54,7 @@ function Centre({ s }: { s: any }) {
       <div className="conteneur">
         {s.titre && <h2 className={"centre-titre" + classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
         <Riche o={s} champ="texte_haut" className={"colonne haut" + (s.centre_haut ? " aligne-centre" : "")} />
-        {s.image && <img className="centre-image" src={img(s.image)} alt="" style={{ maxWidth: "min(100%, " + (s.largeur_image || 100) * 7.3 + "px)" }} data-tina-field={tinaField(s, "image")} />}
+        {s.manuscrit_actif && s.titre_manuscrit ? <TitreManuscrit s={s} /> : s.image && <img className="centre-image" src={img(s.image)} alt="" style={{ maxWidth: "min(100%, " + (s.largeur_image || 100) * 7.3 + "px)" }} data-tina-field={tinaField(s, "image")} />}
         <Riche o={s} champ="texte" className={"colonne centre-texte" + (s.centre ? " aligne-centre" : "")} />
         <Boutons s={s} className={"colonne" + (s.centre ? " aligne-centre" : "")} />
       </div>

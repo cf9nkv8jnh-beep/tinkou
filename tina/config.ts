@@ -44,6 +44,10 @@ const centre: Template = {
     { type: "rich-text", name: "texte_haut", label: "Texte au-dessus de l'image" },
     { type: "image", name: "image", label: "Image" },
     largeur,
+    { type: "boolean", name: "manuscrit_actif", label: "Remplacer l'image par un titre écrit à la main (animé)", description: "Décochez pour revenir à l'image d'origine." },
+    { type: "string", name: "titre_manuscrit", label: "Titre écrit à la main" },
+    { type: "image", name: "image_manuscrit", label: "Dessin à gauche du titre écrit à la main" },
+    { type: "string", name: "sous_titre_manuscrit", label: "Petit texte sous le titre écrit à la main" },
     { type: "rich-text", name: "texte", label: "Texte sous l'image" },
     ...boutons,
     ...apparence,
@@ -237,6 +241,7 @@ export default defineConfig({
         fields: [
           { type: "string", name: "nom", label: "Nom", required: true },
           { type: "image", name: "logo", label: "Logo" },
+          { type: "image", name: "logo_droite", label: "Logo en haut à droite (toutes les pages)" },
           { type: "object", name: "menu", label: "Menu", list: true, ui: { itemProps: (i) => ({ label: i?.texte }) }, fields: [
             { type: "string", name: "texte", label: "Texte" },
             { type: "string", name: "lien", label: "Lien" },
