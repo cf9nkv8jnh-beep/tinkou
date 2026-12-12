@@ -1,6 +1,5 @@
-nom: Tinkou
-slogan: Ateliers & jardin d'enfants à Sion
-logo: /assets/images/logo.jpg
+nom: Tinkette
+slogan: Jardinage et yoga pour Bébés Cadum
 palette: tinkou
 couleur: noir-pur
 police_titres: poppins
@@ -24,9 +23,6 @@ menu:
     lien: /infos-pratiques/
   - texte: L'association Tinkou
     lien: /l-association-tinkou/
-bouton_menu:
-  texte: ""
-  lien: ""
 adresse: Rue de la Pelouse 2, 1950 Sion
 telephone: 078 667 08 32
 email: info@tinkou.ch
