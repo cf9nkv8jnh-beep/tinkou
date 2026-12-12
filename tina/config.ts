@@ -46,6 +46,50 @@ const galerie: Template = {
   ],
 };
 
+const espaces: Template = {
+  name: "espaces",
+  label: "Cartes côte à côte",
+  ui: { itemProps: (i) => ({ label: "Cartes : " + (i?.titre || "") }) },
+  fields: [
+    { type: "string", name: "titre", label: "Titre" },
+    { type: "rich-text", name: "intro", label: "Introduction" },
+    { type: "object", name: "elements", label: "Cartes (faites glisser pour changer l'ordre)", list: true,
+      ui: { itemProps: (i) => ({ label: i?.titre }) },
+      fields: [
+        { type: "string", name: "titre", label: "Titre" },
+        { type: "rich-text", name: "texte", label: "Texte" },
+        { type: "image", name: "image", label: "Photo" },
+        { type: "string", name: "bouton_texte", label: "Texte du bouton" },
+        { ...lien, name: "bouton_lien", label: "Lien du bouton" },
+      ] },
+    { type: "boolean", name: "fond_colore", label: "Fond sable" },
+  ],
+};
+
+const temoignages: Template = {
+  name: "temoignages",
+  label: "Avis (défilants)",
+  ui: { itemProps: (i) => ({ label: "Avis : " + (i?.titre || "") }) },
+  fields: [
+    { type: "string", name: "titre", label: "Titre" },
+    { type: "object", name: "avis", label: "Avis", list: true, ui: { itemProps: (i) => ({ label: (typeof i?.texte === "string" ? i.texte : "Avis").slice(0, 40) }) },
+      fields: [{ type: "rich-text", name: "texte", label: "Texte" }] },
+    { type: "boolean", name: "fond_colore", label: "Fond sable" },
+  ],
+};
+
+const integration: Template = {
+  name: "integration",
+  label: "Intégration (vidéo, agenda Google, formulaire Jotform, carte)",
+  ui: { itemProps: (i) => ({ label: "Intégration : " + (i?.lien || "").replace(/^https?:\/\//, "").split("/")[0] }) },
+  fields: [
+    { type: "string", name: "titre", label: "Titre" },
+    { type: "string", name: "lien", label: "Adresse à intégrer", description: "Lien Vimeo/YouTube, lien « embed » de Google Agenda, lien du formulaire Jotform…" },
+    { type: "number", name: "hauteur", label: "Hauteur en pixels (agenda, formulaire)", description: "Laisser vide pour la valeur par défaut" },
+    { type: "boolean", name: "fond_colore", label: "Fond sable" },
+  ],
+};
+
 const video: Template = {
   name: "video",
   label: "Vidéo (Vimeo ou YouTube)",
@@ -71,12 +115,12 @@ export default defineConfig({
         path: "content/pages",
         format: "md",
         ui: {
-          router: ({ document }) => (document._sys.filename === "accueil" ? `${basePath}/` : `${basePath}/${document._sys.filename}/`),
+          router: ({ document }) => { const p = document._sys.breadcrumbs.join("/"); return p === "accueil" ? `${basePath}/` : `${basePath}/${p}/`; },
         },
         fields: [
           { type: "string", name: "title", label: "Titre (onglet du navigateur)", isTitle: true, required: true },
           { type: "string", name: "description", label: "Description pour Google", ui: { component: "textarea" } },
-          { type: "object", name: "sections", label: "Sections (faites glisser pour changer l'ordre)", list: true, templates: [centre, texte, galerie, video] },
+          { type: "object", name: "sections", label: "Sections (faites glisser pour changer l'ordre)", list: true, templates: [centre, texte, espaces, galerie, temoignages, integration, video] },
         ],
       },
       {
@@ -91,6 +135,10 @@ export default defineConfig({
           { type: "object", name: "menu", label: "Menu", list: true, ui: { itemProps: (i) => ({ label: i?.texte }) }, fields: [
             { type: "string", name: "texte", label: "Texte" },
             { type: "string", name: "lien", label: "Lien" },
+            { type: "object", name: "sous_menu", label: "Sous-menu", list: true, ui: { itemProps: (i) => ({ label: i?.texte }) }, fields: [
+              { type: "string", name: "texte", label: "Texte" },
+              { type: "string", name: "lien", label: "Lien" },
+            ] },
           ] },
           { type: "string", name: "adresse", label: "Adresse" },
           { type: "string", name: "telephone", label: "Téléphone" },

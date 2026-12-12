@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { tinaField } from "tinacms/dist/react";
-import { img } from "../lib/chemin";
+import { img, lienSite } from "../lib/chemin";
 
 export default function Cadre({ r, titre, description, children }: any) {
   return (
@@ -20,7 +20,12 @@ export default function Cadre({ r, titre, description, children }: any) {
         <input type="checkbox" id="menu-ouvert" className="menu-case" aria-label="Menu" />
         <label htmlFor="menu-ouvert" className="menu-bouton" aria-hidden="true"><span></span></label>
         <nav className="menu" data-tina-field={tinaField(r, "menu")}>
-          {(r.menu || []).map((m: any, i: number) => m && <a key={i} href={m.lien}>{m.texte}</a>)}
+          {(r.menu || []).map((m: any, i: number) => m && (
+            <div className="menu-groupe" key={i}>
+              <a href={lienSite(m.lien)}>{m.texte}</a>
+              {(m.sous_menu || []).filter(Boolean).map((sm: any, j: number) => <a className="sous" key={j} href={lienSite(sm.lien)}>{sm.texte}</a>)}
+            </div>
+          ))}
         </nav>
       </header>
       <main>{children}</main>
@@ -34,7 +39,7 @@ export default function Cadre({ r, titre, description, children }: any) {
             {r.instagram && <a href={r.instagram}>Instagram</a>} {r.facebook && <a href={r.facebook}>Facebook</a>}
           </div>
         </div>
-        <p className="copyright">© {new Date().getFullYear()} {r.nom}</p>
+        <p className="copyright"><a href={lienSite("/mentions-legales/")}>Mentions légales</a> · <a href={lienSite("/politique-de-confidentialite/")}>Politique de confidentialité</a><br />© {new Date().getFullYear()} {r.nom}</p>
       </footer>
     </>
   );

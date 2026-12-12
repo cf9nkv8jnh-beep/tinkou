@@ -1,42 +1,62 @@
 {
-  "nom": "Tinko",
+  "nom": "Tinkou",
   "logo": "/uploads/logo.jpg",
   "menu": [
     {
-      "texte": "☀️ Le Club d'été ☀️",
-      "lien": "https://www.tinkou.ch/le-club-d-ete/"
-    },
-    {
       "texte": "Les Ateliers pour tous",
-      "lien": "https://www.tinkou.ch/les-ateliers-pour-tous/"
+      "lien": "/les-ateliers-pour-tous/",
+      "sous_menu": [
+        {
+          "texte": "Les ateliers par intervenant",
+          "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/"
+        },
+        {
+          "texte": "Agenda des Ateliers",
+          "lien": "/les-ateliers-pour-tous/agenda-des-ateliers/"
+        }
+      ]
     },
     {
       "texte": "Le Jardin d'enfants Tinkou",
-      "lien": "https://www.tinkou.ch/le-jardin-d-enfants-tinkou/"
+      "lien": "/le-jardin-d-enfants-tinkou/",
+      "sous_menu": [
+        {
+          "texte": "Horaires et Tarifs Jardin d’enfants",
+          "lien": "/le-jardin-d-enfants-tinkou/horaires-et-tarifs-jardin-d-enfants/"
+        },
+        {
+          "texte": "Inscription Jardin d’enfants",
+          "lien": "/le-jardin-d-enfants-tinkou/inscription-jardin-d-enfants/"
+        },
+        {
+          "texte": "Éveil musical et Yoga ludique",
+          "lien": "/le-jardin-d-enfants-tinkou/eveil-musical-et-yoga-ludique/"
+        },
+        {
+          "texte": "Espace Parents",
+          "lien": "/le-jardin-d-enfants-tinkou/espace-parents/"
+        }
+      ]
     },
     {
       "texte": "La Halte-jeux : le répit parental",
-      "lien": "https://www.tinkou.ch/la-halte-jeux-le-repit-parental/"
+      "lien": "/la-halte-jeux-le-repit-parental/"
     },
     {
       "texte": "Événements",
-      "lien": "https://www.tinkou.ch/evenements/"
+      "lien": "/evenements/"
     },
     {
       "texte": "Bons cadeaux",
-      "lien": "https://www.tinkou.ch/bons-cadeaux/"
+      "lien": "/bons-cadeaux/"
     },
     {
       "texte": "A propos",
-      "lien": "https://www.tinkou.ch/a-propos/"
+      "lien": "/a-propos/"
     },
     {
       "texte": "Infos pratiques",
-      "lien": "https://www.tinkou.ch/infos-pratiques/"
-    },
-    {
-      "texte": "L'association Tinkou",
-      "lien": "https://www.tinkou.ch/l-association-tinkou/"
+      "lien": "/infos-pratiques/"
     }
   ],
   "adresse": "Rue de la Pelouse 2, 1950 Sion",

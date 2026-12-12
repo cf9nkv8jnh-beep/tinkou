@@ -26,9 +26,9 @@ sections:
     image: /uploads/jardin-d-enfants.jpg
     image_a_gauche: true
     bouton_texte: Le Jardin d'enfants
-    bouton_lien: 'https://www.tinkou.ch/le-jardin-d-enfants-tinkou/'
+    bouton_lien: '/le-jardin-d-enfants-tinkou/'
     bouton2_texte: Horaires et tarifs Jardin d'enfants
-    bouton2_lien: 'https://www.tinkou.ch/le-jardin-d-enfants-tinkou/horaires-et-tarifs-jardin-d-enfants/'
+    bouton2_lien: '/le-jardin-d-enfants-tinkou/horaires-et-tarifs-jardin-d-enfants/'
     _template: texte
   - titre: L’espace ateliers
     contenu: |
@@ -36,7 +36,7 @@ sections:
     image: /uploads/ateliers.jpg
     image_a_gauche: false
     bouton_texte: Les Ateliers pour tous
-    bouton_lien: 'https://www.tinkou.ch/les-ateliers-pour-tous/'
+    bouton_lien: '/les-ateliers-pour-tous/'
     _template: texte
   - titre: 'La Halte-jeux : le répit parental'
     contenu: |
@@ -44,7 +44,7 @@ sections:
     image: /uploads/halte-jeux.jpg
     image_a_gauche: true
     bouton_texte: La Halte-jeux
-    bouton_lien: 'https://www.tinkou.ch/la-halte-jeux-le-repit-parental/'
+    bouton_lien: '/la-halte-jeux-le-repit-parental/'
     _template: texte
   - titre: Tinkou
     contenu: |

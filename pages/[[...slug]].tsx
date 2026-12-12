@@ -3,7 +3,7 @@ import client from "../tina/__generated__/client";
 import Cadre from "../components/Cadre";
 import Sections from "../components/Sections";
 
-export default function Accueil(props: any) {
+export default function Page(props: any) {
   const page: any = useTina(props.page);
   const reglages: any = useTina(props.reglages);
   const p = page.data.page;
@@ -14,8 +14,19 @@ export default function Accueil(props: any) {
   );
 }
 
-export async function getStaticProps() {
-  const page = await client.queries.page({ relativePath: "accueil.md" });
+export async function getStaticPaths() {
+  const liste = await client.queries.pageConnection({ first: 500 });
+  const paths = (liste.data.pageConnection.edges || []).map((e: any) => {
+    const b: string[] = e.node._sys.breadcrumbs;
+    return { params: { slug: b.join("/") === "accueil" ? [] : b } };
+  });
+  return { paths, fallback: false };
+}
+
+export async function getStaticProps({ params }: any) {
+  const slug: string[] = params?.slug || [];
+  const relativePath = (slug.length ? slug.join("/") : "accueil") + ".md";
+  const page = await client.queries.page({ relativePath });
   const reglages = await client.queries.reglages({ relativePath: "reglages.json" });
   return {
     props: {

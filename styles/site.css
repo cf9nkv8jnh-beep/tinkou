@@ -31,7 +31,7 @@ img{max-width:100%;display:block}
 .menu a[aria-current]{color:var(--accent)}
 .menu a.bouton{color:#fff}
 .menu-case,.menu-bouton{display:none}
-@media (max-width:1600px){
+@media (max-width:10000px){
   .menu-bouton{display:block;width:2rem;height:2rem;cursor:pointer;position:relative}
   .menu-bouton span,.menu-bouton span::before,.menu-bouton span::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--texte)}
   .menu-bouton span{top:50%}.menu-bouton span::before{top:-8px}.menu-bouton span::after{top:8px}
@@ -98,3 +98,23 @@ summary{cursor:pointer;font-weight:600}
 .bouton.contour{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .deux-colonnes img{aspect-ratio:4/5;border-radius:25px}
 .marque img{max-height:56px}
+
+/* Cartes, avis, intégrations */
+.espaces .cartes{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.espaces .carte{display:flex;flex-direction:column;gap:.6rem;padding:1.5rem}
+.espaces .carte img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.8rem}
+.espaces .carte h3{font-size:1.1rem;margin:0}
+.espaces .carte .bouton{align-self:flex-start;margin-top:auto;font-size:.9rem;padding:.55rem 1.1rem}
+.defile{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;scrollbar-width:none}
+.defile::-webkit-scrollbar{display:none}
+.defile blockquote{flex:0 0 100%;scroll-snap-align:start;margin:0;font-size:1.15rem;font-style:italic;text-align:center;padding:0 1rem}
+.temoignages h2{text-align:center}
+.fleches{display:flex;justify-content:center;gap:1rem;margin-top:1.5rem}
+.fleches button{width:44px;height:44px;border-radius:50%;border:1px solid var(--texte);background:transparent;font-size:1.1rem;cursor:pointer;color:var(--texte)}
+.integration-cadre{position:relative;border-radius:25px;overflow:hidden;background:var(--fond-2)}
+.integration-cadre iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.texte .conteneur:not(.deux-colonnes)>div{max-width:52rem}
+
+.menu-groupe{display:flex;flex-direction:column;gap:.35rem}
+.menu a.sous{font-size:.92rem;opacity:.75;padding-left:1rem}
+.menu{max-height:80vh;overflow-y:auto}
