@@ -225,6 +225,39 @@ function Integration({ s }: { s: any }) {
   );
 }
 
+// Vidéo plein écran : démarre sans le son (obligatoire pour la lecture automatique), bouton pour activer le son
+function VideoPlein({ s, id, src, youtube }: { s: any; id: string; src: string; youtube: boolean }) {
+  const ref = useRef<HTMLIFrameElement>(null);
+  const [son, setSon] = useState(false);
+  const basculer = () => {
+    const w = ref.current?.contentWindow; if (!w) return;
+    const on = !son;
+    if (youtube) {
+      w.postMessage(JSON.stringify({ event: "command", func: on ? "unMute" : "mute", args: [] }), "*");
+      if (on) w.postMessage(JSON.stringify({ event: "command", func: "setVolume", args: [100] }), "*");
+    } else {
+      w.postMessage(JSON.stringify({ method: "setMuted", value: !on }), "*");
+      w.postMessage(JSON.stringify({ method: "setVolume", value: on ? 1 : 0 }), "*");
+    }
+    setSon(on);
+  };
+  return (
+    <section className="video-plein" data-tina-field={tinaField(s, "lien")}>
+      {id && <iframe ref={ref} src={youtube ? src + "&enablejsapi=1" : src} title={s.titre || "Vidéo"} allow="autoplay; fullscreen" tabIndex={-1} />}
+      {id && !s.sans_bouton_son && (
+        <button type="button" className="video-son" onClick={basculer} aria-label={son ? "Couper le son" : "Activer le son"}>
+          {son ? (
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8v8a4.5 4.5 0 002.5-4zM14 3.2v2.1a7 7 0 010 13.4v2.1a9 9 0 000-17.6z" /></svg>
+          ) : (
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.6 3l2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z" /></svg>
+          )}
+          <span>{son ? "Couper le son" : "Activer le son"}</span>
+        </button>
+      )}
+    </section>
+  );
+}
+
 function Video({ s }: { s: any }) {
   const lien: string = s.lien || "";
   const id = lien.split("/").pop()?.split("?")[0].replace("watch?v=", "") || "";
@@ -232,13 +265,7 @@ function Video({ s }: { s: any }) {
   const src = lien.includes("youtu")
     ? `https://www.youtube-nocookie.com/embed/${id}` + (plein ? `?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&vq=hd1080` : "")
     : `https://player.vimeo.com/video/${id}?dnt=1&quality=1080p` + (plein ? "&background=1&autoplay=1&loop=1&muted=1" : "");
-  if (plein) {
-    return (
-      <section className="video-plein" data-tina-field={tinaField(s, "lien")}>
-        {id && <iframe src={src} title={s.titre || "Vidéo"} allow="autoplay; fullscreen" tabIndex={-1} />}
-      </section>
-    );
-  }
+  if (plein) return <VideoPlein s={s} id={id} src={src} youtube={lien.includes("youtu")} />;
   return (
     <section className="bloc video" style={fond(s)}>
       <div className="conteneur">

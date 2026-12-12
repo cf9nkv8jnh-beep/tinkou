@@ -172,6 +172,7 @@ const video: Template = {
     { type: "string", name: "titre", label: "Titre" },
     { type: "string", name: "lien", label: "Lien de la vidéo", description: "Ex. https://vimeo.com/870365206" },
     { type: "boolean", name: "plein_ecran", label: "Pleine largeur, lecture automatique en boucle, sans boutons" },
+    { type: "boolean", name: "sans_bouton_son", label: "Masquer le bouton « Activer le son »" },
     ...apparence,
   ],
 };
