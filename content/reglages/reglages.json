@@ -152,5 +152,13 @@
   "email": "info@tinkou.ch",
   "instagram": "https://www.instagram.com/tinkou_sion/",
   "facebook": "https://www.facebook.com/profile.php?id=100093004524170",
+  "couleurs": {
+    "texte": "#323335",
+    "boutons": "#000000",
+    "sable_clair": "#ddd5cb",
+    "sable": "#cdbdab",
+    "brun": "#a68a6c",
+    "menu_deroulant": "#cfbda9"
+  },
   "mention_demo": true
 }

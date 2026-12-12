@@ -3,9 +3,17 @@ import { useRouter } from "next/router";
 import { tinaField } from "tinacms/dist/react";
 import { img, lienSite } from "../lib/chemin";
 
+const ICONE_FB = (<svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M14 8V6c0-.9.6-1 1-1h2V1.5h-3c-3.3 0-4 2.4-4 4V8H7.5v3.6H10V22h4V11.6h3l.5-3.6z"/></svg>);
+const ICONE_IG = (<svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg>);
+
 export default function Cadre({ r, titre, description, children }: any) {
   const chemin = (useRouter().asPath.split(/[?#]/)[0].replace(/\/?$/, "/"));
   const actif = (l?: string) => !!l && l.startsWith("/") && (l === "/" ? chemin === "/" : chemin.startsWith(l));
+  const k = r.couleurs || {};
+  const vars = [
+    k.texte && `--texte:${k.texte}`, k.boutons && `--accent:${k.boutons}`, k.sable_clair && `--sable-clair:${k.sable_clair}`,
+    k.sable && `--sable:${k.sable}`, k.brun && `--brun:${k.brun}`, k.menu_deroulant && `--menu-deroulant:${k.menu_deroulant}`,
+  ].filter(Boolean).join(";");
   return (
     <>
       <Head>
@@ -15,6 +23,7 @@ export default function Cadre({ r, titre, description, children }: any) {
         <link rel="icon" href={img("/uploads/favicon.png")} />
         {r.mention_demo && <meta name="robots" content="noindex" />}
       </Head>
+      {vars && <style>{`:root{${vars}}`}</style>}
       {r.mention_demo && <div className="demo">Aperçu du futur site. Le site actuel reste tinkou.ch.</div>}
       <header className="entete">
         {r.logo && (
@@ -49,23 +58,21 @@ export default function Cadre({ r, titre, description, children }: any) {
             ))}
           </ul>
           <div className="reseaux">
-            {r.facebook && <a href={r.facebook} aria-label="Facebook" data-tina-field={tinaField(r, "facebook")}><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M14 8V6c0-.9.6-1 1-1h2V1.5h-3c-3.3 0-4 2.4-4 4V8H7.5v3.6H10V22h4V11.6h3l.5-3.6z"/></svg></a>}
-            {r.instagram && <a href={r.instagram} aria-label="Instagram" data-tina-field={tinaField(r, "instagram")}><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a>}
+            {r.facebook && <a href={r.facebook} aria-label="Facebook" data-tina-field={tinaField(r, "facebook")}>{ICONE_FB}</a>}
+            {r.instagram && <a href={r.instagram} aria-label="Instagram" data-tina-field={tinaField(r, "instagram")}>{ICONE_IG}</a>}
           </div>
         </nav>
       </header>
       <main>{children}</main>
       <footer className="pied">
-        <div className="pied-grille">
-          <div><strong data-tina-field={tinaField(r, "nom")}>{r.nom}</strong></div>
-          <div data-tina-field={tinaField(r, "adresse")}>{r.adresse}</div>
-          <div>
-            {r.telephone && <><a href={"tel:" + r.telephone.replace(/\s/g, "")} data-tina-field={tinaField(r, "telephone")}>{r.telephone}</a><br /></>}
-            {r.email && <><a href={"mailto:" + r.email} data-tina-field={tinaField(r, "email")}>{r.email}</a><br /></>}
-            {r.instagram && <a href={r.instagram}>Instagram</a>} {r.facebook && <a href={r.facebook}>Facebook</a>}
-          </div>
+        <div className="pied-reseaux">
+          {r.facebook && <a href={r.facebook} aria-label="Facebook" data-tina-field={tinaField(r, "facebook")}>{ICONE_FB}</a>}
+          {r.instagram && <a href={r.instagram} aria-label="Instagram" data-tina-field={tinaField(r, "instagram")}>{ICONE_IG}</a>}
         </div>
-        <p className="copyright"><a href={lienSite("/mentions-legales/")}>Mentions légales</a> · <a href={lienSite("/politique-de-confidentialite/")}>Politique de confidentialité</a><br />© {new Date().getFullYear()} {r.nom}</p>
+        <p className="pied-liens">
+          <a href={lienSite("/mentions-legales/")}>Mentions légales</a>
+          <a href={lienSite("/politique-de-confidentialite/")}>Politique de confidentialité</a>
+        </p>
       </footer>
     </>
   );

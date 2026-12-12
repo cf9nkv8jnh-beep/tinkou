@@ -9,5 +9,4 @@ sections:
   image_a_gauche: false
   bouton_texte: Formulaire d’inscription en ligne
   bouton_lien: https://form.jotform.com/231384522361350
-  fond_colore: false
 ---

@@ -11,5 +11,4 @@ sections:
   image_a_gauche: false
   bouton_texte: Commander des bons cadeaux
   bouton_lien: mailto:info@tinkou.ch
-  fond_colore: false
 ---

@@ -10,15 +10,17 @@ sections:
   - titre: Gymcâline & Pilates post-partum (dès la naissance à 5 ans)
     bouton_texte: Gymcâline
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/gymcaline/
-  - titre: Yoga enfant (5-10 ans)
-  - titre: Yoga parent-enfant (4-10 ans)
+  - titre: 'Yoga enfant (5-10 ans)
+
+      Yoga parent-enfant (4-10 ans)'
     bouton_texte: Yoga with Armony (Chrystelle Friendli)
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/chrystelle-friendli-yoga-with-armony/
   - titre: Les racontines de Sandra (tout public)
     bouton_texte: Sandra Losio
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/sandra-losio/
-  - titre: Les P'tits ateliers créatifs (3-6 ans)
-  - titre: Ateliers Anniversaires (3-6 ans)
+  - titre: 'Les P''tits ateliers créatifs (3-6 ans)
+
+      Ateliers Anniversaires (3-6 ans)'
     bouton_texte: Mélanie Martins
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/melanie-martins/
   - titre: L'atelier des minis (2 à 5 ans avec 1 adulte)
@@ -39,12 +41,14 @@ sections:
   - titre: Le rdv créatif (adultes)
     bouton_texte: Bélinda Aymon
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/belinda-aymon/
-  - titre: Atelier pères et futurs pères
-  - titre: Atelier charge mentale domestique (couples)
+  - titre: 'Atelier pères et futurs pères
+
+      Atelier charge mentale domestique (couples)'
     bouton_texte: Laurent Nguyen
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/laurent-nguyen/
-  - titre: Yin Yoga pour adultes
-  - titre: Méditations sonores (adultes)
+  - titre: 'Yin Yoga pour adultes
+
+      Méditations sonores (adultes)'
     bouton_texte: Miranda Nançoz
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/miranda-nancoz/
   - titre: 'Eutonie : ateliers et séances (enfants, adultes, TSA, TDA/H et DYS)'
@@ -68,15 +72,16 @@ sections:
   - titre: 'Les événements Tinkou : soirées à thèmes et autres'
     bouton_texte: Événements Tinkou
     bouton_lien: /evenements/
-  fond_colore: false
   titre: 'Les ateliers pour tous en bref :'
+  taille_titre: petit
 - _template: texte
   contenu: ''
   image: /uploads/556186388.jpg
   image_a_gauche: true
+  photo_entiere: true
   bouton_texte: Les ateliers par intervenant.e
   bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/
   bouton2_texte: Agenda des ateliers
   bouton2_lien: /les-ateliers-pour-tous/agenda-des-ateliers/
-  fond_colore: true
+  couleur_fond: sable-clair
 ---

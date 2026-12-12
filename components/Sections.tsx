@@ -2,34 +2,62 @@ import { tinaField } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { img, lienSite } from "../lib/chemin";
 
+// Couleurs de fond proposées dans Tina (réglables dans « Réglages du site »)
+const FONDS: Record<string, string> = {
+  blanc: "var(--fond)",
+  "sable-clair": "var(--sable-clair)",
+  sable: "var(--sable)",
+  brun: "var(--brun)",
+};
+const fond = (s: any, defaut = "blanc") => ({ background: FONDS[s.couleur_fond || (s.fond_colore ? "sable-clair" : defaut)] || FONDS.blanc });
+const classeTitre = (s: any) => (s.taille_titre === "grand" ? " titre-grand" : s.taille_titre === "petit" ? " titre-petit" : "");
+
+function Boutons({ s }: { s: any }) {
+  if (!s.bouton_texte && !s.bouton2_texte) return null;
+  return (
+    <p className="boutons">
+      {s.bouton_texte && <a className="bouton" href={lienSite(s.bouton_lien)} data-tina-field={tinaField(s, "bouton_texte")}>{s.bouton_texte}</a>}
+      {s.bouton2_texte && <a className="bouton" href={lienSite(s.bouton2_lien)} data-tina-field={tinaField(s, "bouton2_texte")}>{s.bouton2_texte}</a>}
+    </p>
+  );
+}
+
 function Centre({ s }: { s: any }) {
   return (
-    <section className={"bloc centre" + (s.fond_colore ? " fond-2" : "")}>
+    <section className="bloc centre" style={fond(s)}>
       <div className="conteneur etroit">
         {s.image && <img src={img(s.image)} alt={s.titre || ""} style={{ maxWidth: (s.largeur_image || 100) + "%" }} data-tina-field={tinaField(s, "image")} />}
-        {s.titre && <h2 data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
+        {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
         {s.texte && <div className="centre-texte" data-tina-field={tinaField(s, "texte")}><TinaMarkdown content={s.texte} /></div>}
+        <Boutons s={s} />
       </div>
     </section>
   );
 }
 
 function Texte({ s }: { s: any }) {
-  const avecImage = !!s.image;
+  const contenu = (
+    <>
+      {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
+      {s.contenu && <div data-tina-field={tinaField(s, "contenu")}><TinaMarkdown content={s.contenu} /></div>}
+      <Boutons s={s} />
+    </>
+  );
+  const vide = !s.titre && !s.contenu;
+  if (s.image && !vide) {
+    // Photo bord à bord sur une moitié, texte sur l'autre (comme tinkou.ch)
+    return (
+      <section className={"texte bord-a-bord" + (s.image_a_gauche ? " inverse" : "") + (s.photo_entiere ? " photo-entiere" : "") + (s.centre ? " aligne-centre" : "")} style={fond(s)}>
+        <div className="texte-contenu">{contenu}</div>
+        <div className="texte-photo" data-tina-field={tinaField(s, "image")}><img src={img(s.image)} alt={s.titre || ""} loading="lazy" /></div>
+      </section>
+    );
+  }
   return (
-    <section className={"bloc texte" + (s.fond_colore ? " fond-2" : "")}>
-      <div className={"conteneur" + (avecImage ? " deux-colonnes" + (s.image_a_gauche ? " inverse" : "") : "")}>
-        <div>
-          {s.titre && <h2 data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
-          <div data-tina-field={tinaField(s, "contenu")}><TinaMarkdown content={s.contenu} /></div>
-          {s.bouton_texte && (
-            <p className="boutons">
-              <a className="bouton" href={lienSite(s.bouton_lien)} data-tina-field={tinaField(s, "bouton_texte")}>{s.bouton_texte}</a>
-              {s.bouton2_texte && <a className="bouton contour" href={lienSite(s.bouton2_lien)} data-tina-field={tinaField(s, "bouton2_texte")}>{s.bouton2_texte}</a>}
-            </p>
-          )}
-        </div>
-        {avecImage && <img src={img(s.image)} alt={s.titre || ""} loading="lazy" data-tina-field={tinaField(s, "image")} />}
+    <section className={"bloc texte" + (s.centre ? " aligne-centre" : "")} style={fond(s)}>
+      <div className="conteneur etroit">
+        {s.image && <img className="texte-image-seule" src={img(s.image)} alt="" loading="lazy" data-tina-field={tinaField(s, "image")} />}
+        {contenu}
       </div>
     </section>
   );
@@ -37,9 +65,9 @@ function Texte({ s }: { s: any }) {
 
 function Galerie({ s }: { s: any }) {
   return (
-    <section className={"bloc galerie" + (s.fond_colore ? " fond-2" : "")}>
+    <section className="bloc galerie" style={fond(s)}>
       <div className="conteneur">
-        {s.titre && <h2 data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
+        {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
         <div className="grille-photos">
           {(s.photos || []).map((ph: string, i: number) => ph && <img key={i} src={img(ph)} alt="" loading="lazy" data-tina-field={tinaField(s, "photos", i)} />)}
         </div>
@@ -50,17 +78,21 @@ function Galerie({ s }: { s: any }) {
 
 function Espaces({ s }: { s: any }) {
   return (
-    <section className={"bloc espaces" + (s.fond_colore ? " fond-2" : "")}>
-      <div className="conteneur">
-        {s.titre && <h2 data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
+    <section className="bloc espaces" style={fond(s)}>
+      <div className="conteneur moyen">
+        {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
         {s.intro && <div className="intro" data-tina-field={tinaField(s, "intro")}><TinaMarkdown content={s.intro} /></div>}
-        <div className="cartes">
+        <div className="cartes" style={{ ["--carte" as any]: FONDS[s.couleur_cartes || "sable"] }}>
           {(s.elements || []).map((e: any, i: number) => e && (
             <article className="carte" key={i} data-tina-field={tinaField(e)}>
               {e.image && <img src={img(e.image)} alt="" loading="lazy" data-tina-field={tinaField(e, "image")} />}
-              {e.titre && <h3 data-tina-field={tinaField(e, "titre")}>{e.titre}</h3>}
+              {e.titre && (
+                <ul className="carte-titre" data-tina-field={tinaField(e, "titre")}>
+                  {String(e.titre).split("\n").filter((l) => l.trim()).map((l, j) => <li key={j}>{l}</li>)}
+                </ul>
+              )}
               {e.texte && <div data-tina-field={tinaField(e, "texte")}><TinaMarkdown content={e.texte} /></div>}
-              {e.bouton_texte && <a className="bouton" href={lienSite(e.bouton_lien)} data-tina-field={tinaField(e, "bouton_texte")}>{e.bouton_texte}</a>}
+              {e.bouton_texte && <a className="bouton contour" href={lienSite(e.bouton_lien)} data-tina-field={tinaField(e, "bouton_texte")}>{e.bouton_texte}</a>}
             </article>
           ))}
         </div>
@@ -72,24 +104,26 @@ function Espaces({ s }: { s: any }) {
 function Temoignages({ s }: { s: any }) {
   const avis = (s.avis || []).filter(Boolean);
   const defile = (sens: number, el: HTMLElement | null) => {
-    const r = el?.closest(".conteneur")?.querySelector(".defile") as HTMLElement | null;
+    const r = el?.closest(".avis-carte")?.querySelector(".defile") as HTMLElement | null;
     r?.scrollBy({ left: sens * r.clientWidth, behavior: "smooth" });
   };
   return (
-    <section className={"bloc temoignages" + (s.fond_colore ? " fond-2" : "")}>
-      <div className="conteneur etroit">
-        {s.titre && <h2 data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
-        <div className="defile">
-          {avis.map((a: any, i: number) => (
-            <blockquote key={i} data-tina-field={tinaField(a, "texte")}><TinaMarkdown content={a.texte} /></blockquote>
-          ))}
-        </div>
-        {avis.length > 1 && (
-          <div className="fleches">
-            <button type="button" aria-label="Avis précédent" onClick={(e) => defile(-1, e.currentTarget)}>←</button>
-            <button type="button" aria-label="Avis suivant" onClick={(e) => defile(1, e.currentTarget)}>→</button>
+    <section className="bloc temoignages" style={fond(s, "sable")}>
+      <div className="conteneur moyen">
+        {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
+        <div className="avis-carte" style={{ background: FONDS[s.couleur_carte || "brun"] }}>
+          <div className="defile">
+            {avis.map((a: any, i: number) => (
+              <blockquote key={i} data-tina-field={tinaField(a, "texte")}><TinaMarkdown content={a.texte} /></blockquote>
+            ))}
           </div>
-        )}
+          {avis.length > 1 && (
+            <div className="fleches">
+              <button type="button" className="prec" onClick={(e) => defile(-1, e.currentTarget)}>Précédent</button>
+              <button type="button" className="suiv" onClick={(e) => defile(1, e.currentTarget)}>Suivant</button>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -104,9 +138,9 @@ function Integration({ s }: { s: any }) {
   else if (lien.includes("jotform")) h = h || 900;
   else h = h || 500;
   return (
-    <section className={"bloc integration" + (s.fond_colore ? " fond-2" : "")}>
-      <div className="conteneur etroit">
-        {s.titre && <h2 data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
+    <section className="bloc integration" style={fond(s)}>
+      <div className="conteneur moyen">
+        {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
         <div className={ratio ? "video-cadre" : "integration-cadre"} style={ratio ? undefined : { height: h }} data-tina-field={tinaField(s, "lien")}>
           {src && <iframe src={src} title={s.titre || "Contenu intégré"} allow="fullscreen; picture-in-picture" loading="lazy" />}
         </div>
@@ -118,11 +152,11 @@ function Integration({ s }: { s: any }) {
 function Video({ s }: { s: any }) {
   const lien: string = s.lien || "";
   const id = lien.split("/").pop()?.split("?")[0].replace("watch?v=", "") || "";
-  const fond = !!s.plein_ecran;
+  const plein = !!s.plein_ecran;
   const src = lien.includes("youtu")
-    ? `https://www.youtube-nocookie.com/embed/${id}` + (fond ? `?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1` : "")
-    : `https://player.vimeo.com/video/${id}?dnt=1` + (fond ? "&background=1&autoplay=1&loop=1&muted=1" : "");
-  if (fond) {
+    ? `https://www.youtube-nocookie.com/embed/${id}` + (plein ? `?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1` : "")
+    : `https://player.vimeo.com/video/${id}?dnt=1` + (plein ? "&background=1&autoplay=1&loop=1&muted=1" : "");
+  if (plein) {
     return (
       <section className="video-plein" data-tina-field={tinaField(s, "lien")}>
         {id && <iframe src={src} title={s.titre || "Vidéo"} allow="autoplay; fullscreen" tabIndex={-1} />}
@@ -130,9 +164,9 @@ function Video({ s }: { s: any }) {
     );
   }
   return (
-    <section className={"bloc video" + (s.fond_colore ? " fond-2" : "")}>
+    <section className="bloc video" style={fond(s)}>
       <div className="conteneur etroit">
-        {s.titre && <h2 data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
+        {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
         <div className="video-cadre" data-tina-field={tinaField(s, "lien")}>
           {id && <iframe src={src} title={s.titre || "Vidéo"} allow="fullscreen; picture-in-picture" loading="lazy" />}
         </div>

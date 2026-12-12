@@ -44,5 +44,5 @@ sections:
     Véronica.
   image: /uploads/500003144.jpg
   image_a_gauche: true
-  fond_colore: true
+  couleur_fond: sable-clair
 ---

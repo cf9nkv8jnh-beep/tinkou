@@ -10,26 +10,22 @@ sections:
   image_a_gauche: false
   bouton_texte: Fiche d'adhésion Halte-jeux
   bouton_lien: https://form.jotform.com/232846682522360
-  fond_colore: false
 - _template: texte
   contenu: "### Comment ?\n\nPour pouvoir accueillir votre enfant il sera nécessaire de remplir en ligne, une toute première et unique fois, sa \n**fiche d'adhésion à la halte-jeux** \n. Ceci pour récolter les informations importantes en cas de besoin. Pour inscrire votre enfant à une date précise, il vous suffit de nous envoyer un e-mail ou un message au moins 24 heures à l’avance. On vous confirmera l'inscription de votre enfant sous réserve des places disponibles.\n\nChez Tinkou, on accueille 8 à 10 enfants au maximum par demi-journée pour assurer un accompagnement de qualité et privilégié.\n\n**Collation :**\n\nMerci de glisser une petite collation dans le sac de votre enfant (la gourde n'est pas nécessaire).\n\n**Change :**\n\nPensez à prévoir des couches, des lingettes (sèches ou humides) ainsi que des vêtements de rechange, au cas où un petit accident surviendrait.\n\nLes pantoufles sont facultatives : les \n**pieds nus ou les chaussettes** \nsont tout à fait acceptés."
   image: /uploads/381085912.jpg
   image_a_gauche: true
   bouton_texte: Fiche d'adhésion Halte-jeux
   bouton_lien: https://form.jotform.com/232846682522360
-  fond_colore: false
 - _template: texte
   contenu: "### Prix, horaires et dates\n\n15 CHF : 1 heure\n\n28 CHF : 2 heures\n\n35 CHF : 2 heures 30\n\nLe paiement s'effectue le jour même\n**par cash ou par twint au 0786670832\n\\** \n\n**Horaires**\n\nLes \n**lundi après-midis** \nde 14h à 16h30 \n\nEt le \n**jeudi après-midi** \nde 14h à 16h30 \n\n*Durant les vacances scolaires la halte-jeux est fermée.\n\\*\n\n**Nous contacter :**\n\nPour réserver une date à la halte-jeux merci de nous écrire par mail : \n[info@tinkou.ch](mailto:info@tinkou.ch)\nou par message WhatsApp à :\n\n**Mélanie** \n, éducatrice présente les \n**lundisa.m.** \nau 0795611579\n\n**Véronica** \n, éducatrice présente les \n**jeudisa.m.** \nau 0786670832"
   image: /uploads/414162305.jpg
   image_a_gauche: true
   bouton_texte: Fiche d'adhésion Halte-jeux
   bouton_lien: https://form.jotform.com/232846682522360
-  fond_colore: false
 - _template: texte
   contenu: ''
   image: /uploads/524339061.jpg
   image_a_gauche: true
   bouton_texte: Fiche d'adhésion Halte-jeux
   bouton_lien: https://form.jotform.com/232846682522360
-  fond_colore: false
 ---

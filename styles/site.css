@@ -166,3 +166,71 @@ summary{cursor:pointer;font-weight:600}
 }
 .menu>ul>li>a[aria-current]{border-bottom-color:currentColor}
 @media (min-width:761px) and (max-width:900px){.reseaux{display:none}}
+
+/* ===== Mise en page fidèle à tinkou.ch (accueil, ateliers) ===== */
+:root{--sable-clair:#ddd5cb;--sable:#cdbdab;--brun:#a68a6c;--menu-deroulant:#cfbda9}
+body{font-size:1.06rem;line-height:1.7}
+h2{font-size:clamp(1.6rem,2.4vw,2.15rem);line-height:1.25}
+h2.titre-grand{font-size:clamp(2.6rem,6vw,5rem);line-height:1.1;margin-bottom:.45em}
+h2.titre-petit{font-size:clamp(1.3rem,1.8vw,1.6rem)}
+h3{font-size:clamp(1.2rem,1.8vw,1.5rem)}
+.moyen{max-width:62rem}
+.aligne-centre{text-align:center}
+.aligne-centre .boutons{justify-content:center}
+.texte-image-seule{margin:0 auto 2rem;max-width:min(100%,38rem)}
+
+/* Boutons noirs arrondis */
+.bouton{background:var(--accent);color:#fff;font-weight:400;font-size:1.06rem;padding:1rem 2.6rem;border-radius:999px;line-height:1.3}
+.bouton:hover{transform:none;filter:none;opacity:.85}
+.bouton.contour{background:transparent;color:var(--texte);box-shadow:inset 0 0 0 1.5px var(--texte);padding:.85rem 1.7rem}
+.bouton.contour:hover{background:rgba(255,255,255,.35);opacity:1}
+.boutons{gap:1rem;margin-top:2rem}
+
+/* Texte + photo bord à bord (50 / 50) */
+.bord-a-bord{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(32rem,52vw,46rem);padding:0}
+.bord-a-bord .texte-contenu{align-self:center;padding:clamp(3rem,5vw,6rem) clamp(1.5rem,5vw,5.5rem)}
+.bord-a-bord .texte-contenu p{margin:0 0 1.4em}
+.bord-a-bord .texte-photo{position:relative;min-height:22rem}
+.bord-a-bord .texte-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.bord-a-bord.inverse .texte-photo{order:-1}
+@media (max-width:760px){
+  .bord-a-bord{grid-template-columns:1fr;min-height:0}
+  .bord-a-bord .texte-photo,.bord-a-bord.inverse .texte-photo{order:-1;min-height:0;aspect-ratio:4/3}
+  .bord-a-bord .texte-contenu{padding:2.5rem 1.25rem 3rem}
+}
+
+/* Bloc centré (logo + accroche) */
+.centre-texte{font-size:1.1rem;line-height:1.7;color:var(--texte)}
+.centre img{margin-bottom:3rem}
+
+/* Cartes d'ateliers : beige, angles droits, puces en gras, bouton contour */
+.espaces .cartes{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+.espaces .carte,.fond-2 .carte{background:var(--carte,var(--sable));border-radius:0;box-shadow:none;padding:2.2rem 1.6rem 1.6rem;gap:1.2rem;min-height:11.5rem}
+.espaces .carte:hover{transform:none;box-shadow:none}
+.carte-titre{margin:0;padding-left:1.6rem;font-weight:700;line-height:1.6}
+.espaces .carte .bouton{font-size:1rem;padding:.8rem 1.6rem;margin-top:auto}
+@media (max-width:760px){.espaces .cartes{grid-template-columns:1fr}}
+
+/* Avis : cadre brun, texte blanc, boutons Précédent / Suivant */
+.avis-carte{border-radius:10px;padding:clamp(2rem,4vw,3.5rem) clamp(1.5rem,4vw,3rem) 2.5rem;color:#fff}
+.avis-carte a{color:#fff}
+.avis-carte .defile blockquote{font-style:normal;text-align:left;padding:0;font-size:1.06rem}
+.fleches{justify-content:space-between;margin-top:2.5rem}
+.fleches button{width:auto;height:auto;border-radius:999px;padding:.8rem 2.1rem;font:inherit;font-size:1rem;line-height:1.3}
+.fleches .prec{background:transparent;border:1px solid rgba(255,255,255,.55);color:rgba(255,255,255,.75)}
+.fleches .suiv{background:#fff;border:1px solid #fff;color:var(--texte)}
+
+/* Menus déroulants */
+.deroulant{background:var(--menu-deroulant)}
+
+/* Pied de page blanc : icônes + liens soulignés */
+.pied{background:var(--fond);color:var(--texte);padding:4.5rem 1.25rem 3rem;text-align:center}
+.pied a{color:var(--texte)}
+.pied-reseaux{display:flex;justify-content:center;gap:2rem;margin-bottom:2.5rem}
+.pied-reseaux a{display:flex}
+.pied-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.4rem;margin:0}
+.pied-liens a{text-decoration:underline;text-underline-offset:3px}
+.pied-contact{margin:1.6rem 0 0;font-size:.9rem;opacity:.7}
+.moyen{max-width:68rem}
+.bord-a-bord.photo-entiere .texte-photo img{object-fit:contain;padding:clamp(1.5rem,3vw,3rem)}
+.espaces .carte{min-height:12.5rem}

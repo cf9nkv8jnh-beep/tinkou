@@ -55,6 +55,5 @@ sections:
   - titre: Vanessa Daven
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/vanessa-daven/
-  fond_colore: false
   titre: Les ateliers par intervenant.e
 ---

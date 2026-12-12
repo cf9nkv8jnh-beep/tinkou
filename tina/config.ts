@@ -5,6 +5,28 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/tinkou";
 
 const lien = { type: "string" as const, description: "Une page du site (ex. /contact/), un e-mail (mailto:info@tinkou.ch) ou une adresse web complète." };
 
+
+// Réglages d'apparence communs à toutes les sections
+const couleurs = [
+  { value: "blanc", label: "Blanc" },
+  { value: "sable-clair", label: "Sable clair" },
+  { value: "sable", label: "Sable" },
+  { value: "brun", label: "Brun" },
+];
+const apparence = [
+  { type: "string" as const, name: "couleur_fond", label: "Couleur de fond", options: couleurs },
+  { type: "string" as const, name: "taille_titre", label: "Taille du titre", options: [
+    { value: "normal", label: "Normale" }, { value: "grand", label: "Très grand" }, { value: "petit", label: "Petit" },
+  ] },
+];
+const centrer = { type: "boolean" as const, name: "centre", label: "Centrer le texte" };
+const boutons = [
+  { type: "string" as const, name: "bouton_texte", label: "Texte du bouton" },
+  { ...lien, name: "bouton_lien", label: "Lien du bouton" },
+  { type: "string" as const, name: "bouton2_texte", label: "Texte du 2e bouton" },
+  { ...lien, name: "bouton2_lien", label: "Lien du 2e bouton" },
+];
+
 const centre: Template = {
   name: "centre",
   label: "Image et texte centrés",
@@ -14,7 +36,8 @@ const centre: Template = {
     { type: "number", name: "largeur_image", label: "Largeur de l'image (%)", description: "100 = toute la largeur" },
     { type: "string", name: "titre", label: "Titre" },
     { type: "rich-text", name: "texte", label: "Texte" },
-    { type: "boolean", name: "fond_colore", label: "Fond sable" },
+    ...boutons,
+    ...apparence,
   ],
 };
 
@@ -27,11 +50,10 @@ const texte: Template = {
     { type: "rich-text", name: "contenu", label: "Texte" },
     { type: "image", name: "image", label: "Photo" },
     { type: "boolean", name: "image_a_gauche", label: "Photo à gauche" },
-    { type: "string", name: "bouton_texte", label: "Texte du bouton" },
-    { ...lien, name: "bouton_lien", label: "Lien du bouton" },
-    { type: "string", name: "bouton2_texte", label: "Texte du 2e bouton" },
-    { ...lien, name: "bouton2_lien", label: "Lien du 2e bouton" },
-    { type: "boolean", name: "fond_colore", label: "Fond sable" },
+    { type: "boolean", name: "photo_entiere", label: "Photo entière (sans la recadrer, ex. affiche)" },
+    ...boutons,
+    centrer,
+    ...apparence,
   ],
 };
 
@@ -42,7 +64,7 @@ const galerie: Template = {
   fields: [
     { type: "string", name: "titre", label: "Titre" },
     { type: "image", name: "photos", label: "Photos (faites glisser pour changer l'ordre)", list: true },
-    { type: "boolean", name: "fond_colore", label: "Fond sable" },
+    ...apparence,
   ],
 };
 
@@ -56,13 +78,14 @@ const espaces: Template = {
     { type: "object", name: "elements", label: "Cartes (faites glisser pour changer l'ordre)", list: true,
       ui: { itemProps: (i) => ({ label: i?.titre }) },
       fields: [
-        { type: "string", name: "titre", label: "Titre" },
+        { type: "string", name: "titre", label: "Titre (une ligne = un point)", ui: { component: "textarea" } },
         { type: "rich-text", name: "texte", label: "Texte" },
         { type: "image", name: "image", label: "Photo" },
         { type: "string", name: "bouton_texte", label: "Texte du bouton" },
         { ...lien, name: "bouton_lien", label: "Lien du bouton" },
       ] },
-    { type: "boolean", name: "fond_colore", label: "Fond sable" },
+    { type: "string", name: "couleur_cartes", label: "Couleur des cartes", options: couleurs },
+    ...apparence,
   ],
 };
 
@@ -74,7 +97,8 @@ const temoignages: Template = {
     { type: "string", name: "titre", label: "Titre" },
     { type: "object", name: "avis", label: "Avis", list: true, ui: { itemProps: (i) => ({ label: (typeof i?.texte === "string" ? i.texte : "Avis").slice(0, 40) }) },
       fields: [{ type: "rich-text", name: "texte", label: "Texte" }] },
-    { type: "boolean", name: "fond_colore", label: "Fond sable" },
+    { type: "string", name: "couleur_carte", label: "Couleur du cadre des avis", options: couleurs },
+    ...apparence,
   ],
 };
 
@@ -86,7 +110,7 @@ const integration: Template = {
     { type: "string", name: "titre", label: "Titre" },
     { type: "string", name: "lien", label: "Adresse à intégrer", description: "Lien Vimeo/YouTube, lien « embed » de Google Agenda, lien du formulaire Jotform…" },
     { type: "number", name: "hauteur", label: "Hauteur en pixels (agenda, formulaire)", description: "Laisser vide pour la valeur par défaut" },
-    { type: "boolean", name: "fond_colore", label: "Fond sable" },
+    ...apparence,
   ],
 };
 
@@ -98,7 +122,7 @@ const video: Template = {
     { type: "string", name: "titre", label: "Titre" },
     { type: "string", name: "lien", label: "Lien de la vidéo", description: "Ex. https://vimeo.com/870365206" },
     { type: "boolean", name: "plein_ecran", label: "Pleine largeur, lecture automatique en boucle, sans boutons" },
-    { type: "boolean", name: "fond_colore", label: "Fond sable" },
+    ...apparence,
   ],
 };
 
@@ -150,6 +174,14 @@ export default defineConfig({
           { type: "string", name: "email", label: "E-mail" },
           { type: "string", name: "instagram", label: "Lien Instagram" },
           { type: "string", name: "facebook", label: "Lien Facebook" },
+          { type: "object", name: "couleurs", label: "Couleurs du site", fields: [
+            { type: "string", name: "texte", label: "Texte", ui: { component: "color" } },
+            { type: "string", name: "boutons", label: "Boutons et liens", ui: { component: "color" } },
+            { type: "string", name: "sable_clair", label: "Sable clair", ui: { component: "color" } },
+            { type: "string", name: "sable", label: "Sable", ui: { component: "color" } },
+            { type: "string", name: "brun", label: "Brun", ui: { component: "color" } },
+            { type: "string", name: "menu_deroulant", label: "Fond des menus déroulants", ui: { component: "color" } },
+          ] },
           { type: "boolean", name: "mention_demo", label: "Afficher le bandeau « aperçu »" },
         ],
       },
