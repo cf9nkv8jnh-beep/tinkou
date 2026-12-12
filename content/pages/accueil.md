@@ -3,10 +3,9 @@ title: Bienvenue
 description: Deux espaces dans un lieu de rencontre, de ressources, de partage et d’accompagnement pour les enfants et les familles.
 sections:
 - _template: centre
-  motif: true
   image: /uploads/379830458.jpg
   largeur_image: 96
-  manuscrit_actif: true
+  manuscrit_actif: false
   titre_manuscrit: Tinkou
   image_manuscrit: /uploads/logo-maison.jpg
   sous_titre_manuscrit: Ateliers & jardin d’enfants
