@@ -12,7 +12,7 @@ export default function Cadre({ r, titre, description, children }: any) {
   const k = r.couleurs || {};
   const vars = [
     k.texte && `--texte:${k.texte}`, k.boutons && `--accent:${k.boutons}`, k.sable_clair && `--sable-clair:${k.sable_clair}`,
-    k.sable && `--sable:${k.sable}`, k.brun && `--brun:${k.brun}`, k.menu_deroulant && `--menu-deroulant:${k.menu_deroulant}`,
+    k.sable && `--sable:${k.sable}`, k.brun_clair && `--brun-clair:${k.brun_clair}`, k.brun && `--brun:${k.brun}`, k.menu_deroulant && `--menu-deroulant:${k.menu_deroulant}`,
   ].filter(Boolean).join(";");
   return (
     <>

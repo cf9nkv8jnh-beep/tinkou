@@ -155,9 +155,10 @@
   "couleurs": {
     "texte": "#323335",
     "boutons": "#000000",
-    "sable_clair": "#ddd5cb",
-    "sable": "#cdbdab",
-    "brun": "#a68a6c",
+    "sable_clair": "#e1d6ca",
+    "sable": "#cfbda9",
+    "brun_clair": "#bca489",
+    "brun": "#aa8a68",
     "menu_deroulant": "#cfbda9"
   },
   "mention_demo": true

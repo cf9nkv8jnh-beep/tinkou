@@ -2,58 +2,76 @@
 title: Les ateliers par intervenant - Les Ateliers pour tous
 description: Les ateliers par intervenant.e
 sections:
-- _template: espaces
+- _template: liste
+  disposition: lignes
+  intro: '## Les ateliers par intervenant.e'
   elements:
-  - titre: Anne-Claude Garcia Vianin
+  - texte: '### Anne-Claude Garcia Vianin'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/anne-claude-garcia-vianin/
-  - titre: Apéro-couches
+    bouton_style: plein
+  - texte: '### Apéro-couches'
     bouton_texte: Ce qu'il propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/apero-couches/
-  - titre: Bélinda Aymon
+    bouton_style: plein
+  - texte: '### Bélinda Aymon'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/belinda-aymon/
-  - titre: Bomboncito
+    bouton_style: plein
+  - texte: '### Bomboncito'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/bomboncito/
-  - titre: Chrystelle Friendli (Yoga with Armony)
+    bouton_style: plein
+  - texte: '### Chrystelle Friendli (Yoga with Armony)'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/chrystelle-friendli-yoga-with-armony/
-  - titre: Delphine Bec
+    bouton_style: plein
+  - texte: '### Delphine Bec'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/delphine-bec/
-  - titre: Fanny Trouvé
+    bouton_style: plein
+  - texte: '### Fanny Trouvé'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/fanny-trouve/
-  - titre: Gymcâline
+    bouton_style: plein
+  - texte: '### Gymcâline'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/gymcaline/
-  - titre: Ieva Melko
+    bouton_style: plein
+  - texte: '### Ieva Melko'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/ieva-melko/
-  - titre: La Leche Ligue
+    bouton_style: plein
+  - texte: '### La Leche Ligue'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/la-leche-league/
-  - titre: Laurent Nguyen
+    bouton_style: plein
+  - texte: '### Laurent Nguyen'
     bouton_texte: Ce qu'il propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/laurent-nguyen/
-  - titre: Liliana Ferreira
+    bouton_style: plein
+  - texte: '### Liliana Ferreira'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/liliana-ferreira/
-  - titre: Miranda Nançoz
+    bouton_style: plein
+  - texte: '### Miranda Nançoz'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/miranda-nancoz/
-  - titre: Mélanie Martins
+    bouton_style: plein
+  - texte: '### Mélanie Martins'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/melanie-martins/
-  - titre: Myriam Wolff
+    bouton_style: plein
+  - texte: '### Myriam Wolff'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/myriam-wolff/
-  - titre: Sandra Losio
+    bouton_style: plein
+  - texte: '### Sandra Losio'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/sandra-losio/
-  - titre: Vanessa Daven
+    bouton_style: plein
+  - texte: '### Vanessa Daven'
     bouton_texte: Ce qu'elle propose
     bouton_lien: /les-ateliers-pour-tous/les-ateliers-par-intervenant/vanessa-daven/
-  titre: Les ateliers par intervenant.e
+    bouton_style: plein
 ---

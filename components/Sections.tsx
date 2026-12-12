@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { tinaField } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { img, lienSite } from "../lib/chemin";
@@ -8,29 +9,34 @@ const FONDS: Record<string, string> = {
   blanc: "var(--fond)",
   "sable-clair": "var(--sable-clair)",
   sable: "var(--sable)",
+  "brun-clair": "var(--brun-clair)",
   brun: "var(--brun)",
 };
 const fond = (s: any, defaut = "blanc") => ({ background: FONDS[s.couleur_fond || (s.fond_colore ? "sable-clair" : defaut)] || FONDS.blanc });
 const classeTitre = (s: any) => (s.taille_titre === "grand" ? " titre-grand" : s.taille_titre === "petit" ? " titre-petit" : "");
+const Riche = ({ o, champ, className = "" }: { o: any; champ: string; className?: string }) =>
+  o?.[champ] ? <div className={"riche " + className} data-tina-field={tinaField(o, champ)}><TinaMarkdown content={o[champ]} /></div> : null;
 
-function Boutons({ s }: { s: any }) {
+function Boutons({ s, className = "" }: { s: any; className?: string }) {
   if (!s.bouton_texte && !s.bouton2_texte) return null;
   return (
-    <p className="boutons">
-      {s.bouton_texte && <a className="bouton" href={lienSite(s.bouton_lien)} data-tina-field={tinaField(s, "bouton_texte")}>{s.bouton_texte}</a>}
-      {s.bouton2_texte && <a className="bouton" href={lienSite(s.bouton2_lien)} data-tina-field={tinaField(s, "bouton2_texte")}>{s.bouton2_texte}</a>}
+    <p className={"boutons " + className}>
+      {s.bouton_texte && <a className={"bouton" + (s.bouton_style === "contour" ? " contour" : "")} href={lienSite(s.bouton_lien)} data-tina-field={tinaField(s, "bouton_texte")}>{s.bouton_texte}</a>}
+      {s.bouton2_texte && <a className={"bouton" + (s.bouton2_style === "plein" ? "" : " contour")} href={lienSite(s.bouton2_lien)} data-tina-field={tinaField(s, "bouton2_texte")}>{s.bouton2_texte}</a>}
     </p>
   );
 }
 
+// Colonne centrée : texte du haut, image, texte, boutons (bloc « About 4 » de Jimdo)
 function Centre({ s }: { s: any }) {
   return (
     <section className="bloc centre" style={fond(s)}>
-      <div className="conteneur etroit">
-        {s.image && <img src={img(s.image)} alt={s.titre || ""} style={{ maxWidth: (s.largeur_image || 100) + "%" }} data-tina-field={tinaField(s, "image")} />}
-        {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
-        {s.texte && <div className="centre-texte" data-tina-field={tinaField(s, "texte")}><TinaMarkdown content={s.texte} /></div>}
-        <Boutons s={s} />
+      <div className="conteneur">
+        {s.titre && <h2 className={"centre-titre" + classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
+        <Riche o={s} champ="texte_haut" className={"colonne haut" + (s.centre_haut ? " aligne-centre" : "")} />
+        {s.image && <img className="centre-image" src={img(s.image)} alt="" style={{ maxWidth: "min(100%, " + (s.largeur_image || 100) * 7.3 + "px)" }} data-tina-field={tinaField(s, "image")} />}
+        <Riche o={s} champ="texte" className={"colonne centre-texte" + (s.centre ? " aligne-centre" : "")} />
+        <Boutons s={s} className={"colonne" + (s.centre ? " aligne-centre" : "")} />
       </div>
     </section>
   );
@@ -40,13 +46,26 @@ function Texte({ s }: { s: any }) {
   const contenu = (
     <>
       {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
-      {s.contenu && <div data-tina-field={tinaField(s, "contenu")}><TinaMarkdown content={s.contenu} /></div>}
+      <Riche o={s} champ="contenu" />
       <Boutons s={s} />
     </>
   );
   const vide = !s.titre && !s.contenu;
+  if (s.image && !vide && s.disposition === "encadree") {
+    // Photo encadrée dans sa colonne (bloc « About 1 / 2 » de Jimdo)
+    return (
+      <section className={"texte encadree-fond" + (s.centre ? " aligne-centre" : "")} style={fond(s)}>
+        <div className={"encadree" + (s.image_a_gauche ? " inverse" : "")}>
+          <div className="texte-contenu">{contenu}</div>
+          <div className="texte-photo" data-tina-field={tinaField(s, "image")}>
+            <img src={img(s.image)} alt={s.titre || ""} loading="lazy" style={{ maxWidth: (s.largeur_image || 100) + "%" }} />
+          </div>
+        </div>
+      </section>
+    );
+  }
   if (s.image && !vide) {
-    // Photo bord à bord sur une moitié, texte sur l'autre (comme tinkou.ch)
+    // Photo bord à bord sur une moitié de l'écran (bloc « Cover » de Jimdo)
     return (
       <section className={"texte bord-a-bord" + (s.image_a_gauche ? " inverse" : "") + (s.photo_entiere ? " photo-entiere" : "") + (s.centre ? " aligne-centre" : "")} style={fond(s)}>
         <div className="texte-contenu">{contenu}</div>
@@ -56,34 +75,44 @@ function Texte({ s }: { s: any }) {
   }
   return (
     <section className={"bloc texte" + (s.centre ? " aligne-centre" : "")} style={fond(s)}>
-      <div className="conteneur etroit">
-        {s.image && <img className="texte-image-seule" src={img(s.image)} alt="" loading="lazy" data-tina-field={tinaField(s, "image")} />}
-        {contenu}
-      </div>
-    </section>
-  );
-}
-
-function Galerie({ s }: { s: any }) {
-  return (
-    <section className="bloc galerie" style={fond(s)}>
       <div className="conteneur">
-        {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
-        <div className="grille-photos">
-          {(s.photos || []).map((ph: string, i: number) => ph && <img key={i} src={img(ph)} alt="" loading="lazy" data-tina-field={tinaField(s, "photos", i)} />)}
+        <div className="colonne">
+          {s.image && <img className="texte-image-seule" src={img(s.image)} alt="" loading="lazy" data-tina-field={tinaField(s, "image")} />}
+          {contenu}
         </div>
       </div>
     </section>
   );
 }
 
-function Espaces({ s }: { s: any }) {
+// Galerie en mosaïque : rangées de 2 photos, larges et étroites en alternance (bloc « Gallery » de Jimdo)
+function Galerie({ s }: { s: any }) {
+  const photos: string[] = (s.photos || []).filter(Boolean);
+  const rangees: string[][] = [];
+  for (let i = 0; i < photos.length; i += 2) rangees.push(photos.slice(i, i + 2));
   return (
-    <section className="bloc espaces" style={fond(s)}>
-      <div className="conteneur moyen">
+    <section className="bloc galerie" style={fond(s)}>
+      <div className="galerie-large">
+        {s.titre && <h2 className={"aligne-centre" + classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
+        {rangees.map((r, k) => (
+          <div key={k} className={"galerie-rangee " + (k % 2 ? "b" : "a") + (r.length === 1 ? " seule" : "")}>
+            {r.map((ph, j) => <img key={j} src={img(ph)} alt="" loading="lazy" data-tina-field={tinaField(s, "photos", k * 2 + j)} />)}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// Colonnes : cartes beige (ateliers) ou équipe avec photos rondes (bloc « Columns » de Jimdo)
+function Espaces({ s }: { s: any }) {
+  const equipe = s.style === "equipe";
+  return (
+    <section className={"bloc espaces" + (equipe ? " equipe" : "")} style={fond(s)}>
+      <div className="conteneur">
         {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
-        {s.intro && <div className="intro" data-tina-field={tinaField(s, "intro")}><TinaMarkdown content={s.intro} /></div>}
-        <div className="cartes" style={{ ["--carte" as any]: FONDS[s.couleur_cartes || "sable"] }}>
+        <Riche o={s} champ="intro" className="intro" />
+        <div className="cartes" style={equipe ? undefined : { ["--carte" as any]: FONDS[s.couleur_cartes || "sable"] }}>
           {(s.elements || []).map((e: any, i: number) => e && (
             <article className="carte" key={i} data-tina-field={tinaField(e)}>
               {e.image && <img src={img(e.image)} alt="" loading="lazy" data-tina-field={tinaField(e, "image")} />}
@@ -92,8 +121,8 @@ function Espaces({ s }: { s: any }) {
                   {String(e.titre).split("\n").filter((l) => l.trim()).map((l, j) => <li key={j}>{l}</li>)}
                 </ul>
               )}
-              {e.texte && <div data-tina-field={tinaField(e, "texte")}><TinaMarkdown content={e.texte} /></div>}
-              {e.bouton_texte && <a className="bouton contour" href={lienSite(e.bouton_lien)} data-tina-field={tinaField(e, "bouton_texte")}>{e.bouton_texte}</a>}
+              <Riche o={e} champ="texte" />
+              <Boutons s={e} />
             </article>
           ))}
         </div>
@@ -102,49 +131,95 @@ function Espaces({ s }: { s: any }) {
   );
 }
 
+// Liste : lignes texte | photo + bouton séparées par un trait, ou blocs empilés (bloc « List » de Jimdo)
+function Liste({ s }: { s: any }) {
+  const empile = s.disposition === "empile";
+  return (
+    <section className={"bloc liste " + (empile ? "empile" : "lignes")} style={fond(s)}>
+      <div className="conteneur">
+        <Riche o={s} champ="intro" className={"liste-intro" + (empile ? " colonne" : "")} />
+        {(s.elements || []).map((e: any, i: number) => e && (
+          <div className="liste-element" key={i} data-tina-field={tinaField(e)}>
+            {empile && e.image && <img className="liste-image" src={img(e.image)} alt="" loading="lazy" data-tina-field={tinaField(e, "image")} />}
+            <div className="liste-texte"><Riche o={e} champ="texte" /></div>
+            <div className="liste-media">
+              {!empile && e.image && <img className="liste-image" src={img(e.image)} alt="" loading="lazy" data-tina-field={tinaField(e, "image")} />}
+              <Riche o={e} champ="texte2" />
+              <Boutons s={e} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// Bandeau : texte à gauche, bouton à droite (bloc « News » de Jimdo)
+function Bandeau({ s }: { s: any }) {
+  return (
+    <section className="bandeau" style={fond(s, "brun-clair")}>
+      <div className="bandeau-contenu">
+        <Riche o={s} champ="texte" />
+        <Boutons s={s} />
+      </div>
+    </section>
+  );
+}
+
+// Carrousel centré avec flèches et points (bloc « Slideshow » de Jimdo)
 function Temoignages({ s }: { s: any }) {
   const avis = (s.avis || []).filter(Boolean);
-  const defile = (sens: number, el: HTMLElement | null) => {
-    const r = el?.closest(".avis-carte")?.querySelector(".defile") as HTMLElement | null;
-    r?.scrollBy({ left: sens * r.clientWidth, behavior: "smooth" });
+  const [n, setN] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const aller = (k: number) => {
+    const i = (k + avis.length) % avis.length;
+    setN(i);
+    const r = ref.current; if (r) r.scrollTo({ left: i * r.clientWidth, behavior: "smooth" });
   };
   return (
-    <section className="bloc temoignages" style={fond(s, "sable")}>
-      <div className="conteneur moyen">
-        {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
-        <div className="avis-carte" style={{ background: FONDS[s.couleur_carte || "brun"] }}>
-          <div className="defile">
-            {avis.map((a: any, i: number) => (
-              <blockquote key={i} data-tina-field={tinaField(a, "texte")}><TinaMarkdown content={a.texte} /></blockquote>
-            ))}
-          </div>
-          {avis.length > 1 && (
-            <div className="fleches">
-              <button type="button" className="prec" onClick={(e) => defile(-1, e.currentTarget)}>Précédent</button>
-              <button type="button" className="suiv" onClick={(e) => defile(1, e.currentTarget)}>Suivant</button>
+    <section className="bloc temoignages" style={fond(s)}>
+      <div className="carrousel">
+        {avis.length > 1 && <button type="button" className="fleche g" aria-label="Précédent" onClick={() => aller(n - 1)}><svg viewBox="0 0 24 24" width="28" height="28"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg></button>}
+        <div className="defile" ref={ref} onScroll={(e) => { const r = e.currentTarget; setN(Math.round(r.scrollLeft / r.clientWidth)); }}>
+          {avis.map((a: any, i: number) => (
+            <div className="diapo" key={i}>
+              {s.titre && <h2 data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
+              <Riche o={a} champ="texte" className="aligne-centre" />
             </div>
-          )}
+          ))}
         </div>
+        {avis.length > 1 && <button type="button" className="fleche d" aria-label="Suivant" onClick={() => aller(n + 1)}><svg viewBox="0 0 24 24" width="28" height="28"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg></button>}
       </div>
+      {avis.length > 1 && (
+        <div className="points">
+          {avis.map((_: any, i: number) => <button key={i} type="button" aria-label={`Avis ${i + 1}`} className={i === n ? "actif" : ""} onClick={() => aller(i)} />)}
+        </div>
+      )}
     </section>
   );
 }
 
 function Integration({ s }: { s: any }) {
   const lien: string = s.lien || "";
-  let src = lien, ratio = false, h = s.hauteur || 0;
-  if (lien.includes("vimeo.com")) { src = `https://player.vimeo.com/video/${lien.split("vimeo.com/").pop()?.split(/[?/]/)[0]}?dnt=1`; ratio = true; }
-  else if (lien.includes("youtu")) { const id = lien.includes("v=") ? lien.split("v=")[1].split("&")[0] : lien.split("/").pop(); src = `https://www.youtube-nocookie.com/embed/${id}`; ratio = true; }
+  let src = lien, ratio = s.hauteur ? 0 : s.ratio || 0, h = s.hauteur || 0;
+  if (lien.includes("vimeo.com")) { src = `https://player.vimeo.com/video/${lien.split("vimeo.com/").pop()?.split(/[?/]/)[0]}?dnt=1&quality=1080p`; ratio = ratio || 56.338; }
+  else if (lien.includes("youtu")) { const id = lien.includes("v=") ? lien.split("v=")[1].split("&")[0] : lien.split("/").pop(); src = `https://www.youtube-nocookie.com/embed/${id}`; ratio = ratio || 56.25; }
+  else if (ratio) h = 0;
+  else if (lien.includes("instagram.com")) h = h || 760;
   else if (lien.includes("calendar.google")) h = h || 650;
   else if (lien.includes("jotform")) h = h || 900;
   else h = h || 500;
   return (
     <section className="bloc integration" style={fond(s)}>
-      <div className="conteneur moyen">
+      <div className="conteneur">
         {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
-        <div className={ratio ? "video-cadre" : "integration-cadre"} style={ratio ? undefined : { height: h }} data-tina-field={tinaField(s, "lien")}>
-          {src && <iframe src={src} title={s.titre || "Contenu intégré"} allow="fullscreen; picture-in-picture" loading="lazy" />}
+        <Riche o={s} champ="texte_haut" className={"colonne" + (s.centre ? " aligne-centre" : "")} />
+        <div style={{ maxWidth: s.largeur_max || undefined, margin: "0 auto" }}>
+          <div className="integration-cadre" style={ratio ? { paddingBottom: ratio + "%", height: 0 } : { height: h }} data-tina-field={tinaField(s, "lien")}>
+            {src && <iframe src={src} title={s.titre || "Contenu intégré"} allow="fullscreen; picture-in-picture" loading="lazy" />}
+          </div>
         </div>
+        <Riche o={s} champ="texte_bas" className="colonne" />
       </div>
     </section>
   );
@@ -155,8 +230,8 @@ function Video({ s }: { s: any }) {
   const id = lien.split("/").pop()?.split("?")[0].replace("watch?v=", "") || "";
   const plein = !!s.plein_ecran;
   const src = lien.includes("youtu")
-    ? `https://www.youtube-nocookie.com/embed/${id}` + (plein ? `?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1` : "")
-    : `https://player.vimeo.com/video/${id}?dnt=1` + (plein ? "&background=1&autoplay=1&loop=1&muted=1" : "");
+    ? `https://www.youtube-nocookie.com/embed/${id}` + (plein ? `?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&vq=hd1080` : "")
+    : `https://player.vimeo.com/video/${id}?dnt=1&quality=1080p` + (plein ? "&background=1&autoplay=1&loop=1&muted=1" : "");
   if (plein) {
     return (
       <section className="video-plein" data-tina-field={tinaField(s, "lien")}>
@@ -166,7 +241,7 @@ function Video({ s }: { s: any }) {
   }
   return (
     <section className="bloc video" style={fond(s)}>
-      <div className="conteneur etroit">
+      <div className="conteneur">
         {s.titre && <h2 className={classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
         <div className="video-cadre" data-tina-field={tinaField(s, "lien")}>
           {id && <iframe src={src} title={s.titre || "Vidéo"} allow="fullscreen; picture-in-picture" loading="lazy" />}
@@ -183,7 +258,7 @@ export default function Sections({ sections }: { sections: any[] }) {
         if (!s) return null;
         const t = s.__typename?.split("Sections").pop()?.toLowerCase();
         if (t === "questionnaire") return <div key={i} data-tina-field={tinaField(s)}><Questionnaire s={s} style={fond(s, "sable")} /></div>;
-        const C = t === "centre" ? Centre : t === "texte" ? Texte : t === "video" ? Video : t === "galerie" ? Galerie : t === "espaces" ? Espaces : t === "temoignages" ? Temoignages : t === "integration" ? Integration : null;
+        const C = ({ centre: Centre, texte: Texte, video: Video, galerie: Galerie, espaces: Espaces, temoignages: Temoignages, integration: Integration, liste: Liste, bandeau: Bandeau } as any)[t];
         return C ? <div key={i} data-tina-field={tinaField(s)}><C s={s} /></div> : null;
       })}
     </>
