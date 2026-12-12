@@ -551,3 +551,5 @@ main section .carte-titre{display:table;margin-left:var(--ul-marge,auto);margin-
 @media (max-width:760px){.logo-droite{order:-1;margin:0 auto 0 0}.logo-droite img{height:38px}}
 @media (max-width:760px){.manuscrit{flex-direction:column;gap:4px}.manuscrit-dessin{width:40%}.manuscrit-texte{width:92%}.manuscrit-sous{text-align:center!important;margin:0;letter-spacing:.2em}}
 @media (max-width:760px){.manuscrit-dessin{width:28%}.manuscrit-sous{margin-bottom:24px}}
+.marque img{height:52px;max-height:none;width:auto;display:block}
+.marque{margin-right:20px}.marque img{height:60px}

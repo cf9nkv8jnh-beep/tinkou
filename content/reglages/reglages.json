@@ -1,11 +1,7 @@
 {
   "nom": "Tinkou",
-  "logo": "",
+  "logo": "/uploads/logo-maison.jpg",
   "menu": [
-    {
-      "texte": "Tinkou",
-      "lien": "/"
-    },
     {
       "texte": "Les Ateliers pour tous",
       "lien": "/les-ateliers-pour-tous/",
@@ -162,6 +158,5 @@
     "menu_deroulant": "#cfbda9"
   },
   "mention_demo": true,
-  "motif_pied": false,
-  "logo_droite": "/uploads/379830458.jpg"
+  "motif_pied": false
 }
