@@ -12,7 +12,8 @@ const FONDS: Record<string, string> = {
   "brun-clair": "var(--brun-clair)",
   brun: "var(--brun)",
 };
-const fond = (s: any, defaut = "blanc") => ({ background: FONDS[s.couleur_fond || (s.fond_colore ? "sable-clair" : defaut)] || FONDS.blanc });
+const ALIGNE: Record<string, any> = { centre: { "--aligne": "center", "--ul-marge": "auto" }, gauche: { "--aligne": "left", "--ul-marge": "0" } };
+const fond = (s: any, defaut = "blanc") => ({ background: FONDS[s.couleur_fond || (s.fond_colore ? "sable-clair" : defaut)] || FONDS.blanc, ...(ALIGNE[s.alignement] || {}) } as any);
 const classeTitre = (s: any) => (s.taille_titre === "grand" ? " titre-grand" : s.taille_titre === "petit" ? " titre-petit" : "");
 const Riche = ({ o, champ, className = "" }: { o: any; champ: string; className?: string }) =>
   o?.[champ] ? <div className={"riche " + className} data-tina-field={tinaField(o, champ)}><TinaMarkdown content={o[champ]} /></div> : null;

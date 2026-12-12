@@ -492,9 +492,25 @@ main .riche li{line-height:1.5}
   .menu>ul>li.a-sous>a::after{transition:transform .25s ease;transform-origin:50% 50%}
   .menu>ul>li.a-sous:hover>a::after,.menu>ul>li.a-sous:focus-within>a::after{transform:rotate(180deg)}
   .deroulant .a-sous>a::after{transition:transform .25s ease;transform:rotate(-90deg)}
+  .deroulant .a-sous:hover>a::after,.deroulant .a-sous:focus-within>a::after{transform:rotate(90deg)}
 }
 
 /* Bouton son sur la vidéo plein écran */
 .video-son{position:absolute;right:24px;bottom:24px;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 18px;border:0;border-radius:25px;background:rgba(0,0,0,.55);color:#fff;font:inherit;font-size:15px;cursor:pointer;transition:background .2s}
 .video-son:hover{background:rgba(0,0,0,.8)}
 @media (max-width:760px){.video-son{right:12px;bottom:12px;padding:8px 12px;font-size:13px}}
+/* Alignement global : centré par défaut, réglable dans Réglages et par section */
+main section :is(h1,h2,h3,h4,p,.riche,.carte,.liste-texte,.colonne,.texte-contenu){text-align:var(--aligne,center)}
+main section .boutons,main section p.boutons{justify-content:var(--aligne,center)}
+main section .riche :is(ul,ol){display:table;margin-left:var(--ul-marge,auto);margin-right:var(--ul-marge,auto);text-align:left}
+main section .questionnaire form :is(p,h3,.riche){text-align:left}
+
+/* Trait sous les titres du menu : beige du site, plus épais */
+.menu>ul>li>a::before{height:3px;bottom:4px;border-radius:2px;background:var(--sable,#cfbda9)}
+
+/* Icônes réseaux : beige au survol */
+.reseaux a,.pied-reseaux a{transition:color .25s ease}
+.reseaux a:hover,.reseaux a:focus-visible,.pied-reseaux a:hover{color:var(--sable,#cfbda9)}
+/* Listes à puces centrées aussi dans les cartes */
+main section.espaces:not(.equipe) .carte .riche :is(ul,ol){margin-left:var(--ul-marge,auto);margin-right:var(--ul-marge,auto)}
+main section .carte-titre{display:table;margin-left:var(--ul-marge,auto);margin-right:var(--ul-marge,auto);text-align:left}

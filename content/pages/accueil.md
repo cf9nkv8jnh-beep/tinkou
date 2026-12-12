@@ -10,7 +10,6 @@ sections:
     de ressources, de partage et d’accompagnement\
 
     pour les enfants et les familles.'
-  centre: true
 - _template: video
   lien: https://vimeo.com/870365206
   plein_ecran: true

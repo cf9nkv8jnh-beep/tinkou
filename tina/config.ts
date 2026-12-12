@@ -15,11 +15,13 @@ const couleurs = [
 ];
 const apparence = [
   { type: "string" as const, name: "couleur_fond", label: "Couleur de fond", options: couleurs },
+  { type: "string" as const, name: "alignement", label: "Alignement du texte et des boutons", description: "Vide = comme le reste du site (réglé dans Réglages)", options: [
+    { value: "centre", label: "Centré" }, { value: "gauche", label: "À gauche" },
+  ] },
   { type: "string" as const, name: "taille_titre", label: "Taille du titre", options: [
     { value: "normal", label: "Normale" }, { value: "grand", label: "Très grand" }, { value: "petit", label: "Petit" },
   ] },
 ];
-const centrer = { type: "boolean" as const, name: "centre", label: "Centrer le texte" };
 const styleBouton = [{ value: "plein", label: "Noir plein" }, { value: "contour", label: "Contour noir" }];
 const boutons = [
   { type: "string" as const, name: "bouton_texte", label: "Texte du bouton" },
@@ -39,11 +41,9 @@ const centre: Template = {
   fields: [
     { type: "string", name: "titre", label: "Titre" },
     { type: "rich-text", name: "texte_haut", label: "Texte au-dessus de l'image" },
-    { type: "boolean", name: "centre_haut", label: "Centrer le texte du haut" },
     { type: "image", name: "image", label: "Image" },
     largeur,
     { type: "rich-text", name: "texte", label: "Texte sous l'image" },
-    centrer,
     ...boutons,
     ...apparence,
   ],
@@ -64,7 +64,6 @@ const texte: Template = {
     { ...largeur, description: "Pour une photo encadrée. 100 = toute la colonne" },
     { type: "boolean", name: "photo_entiere", label: "Photo entière (sans la recadrer, ex. affiche)" },
     ...boutons,
-    centrer,
     ...apparence,
   ],
 };
@@ -158,7 +157,6 @@ const integration: Template = {
     { type: "number", name: "ratio", label: "Proportion (hauteur en % de la largeur)", description: "Ex. 75 pour l'agenda, 56 pour une vidéo" },
     { type: "number", name: "hauteur", label: "Ou hauteur fixe en pixels", description: "Laisser vide pour utiliser la proportion" },
     { type: "number", name: "largeur_max", label: "Largeur maximale en pixels", description: "Vide = toute la largeur" },
-    centrer,
     { type: "rich-text", name: "texte_bas", label: "Texte en dessous" },
     ...apparence,
   ],
@@ -262,6 +260,9 @@ export default defineConfig({
             { type: "string", name: "brun_clair", label: "Brun clair", ui: { component: "color" } },
             { type: "string", name: "brun", label: "Brun", ui: { component: "color" } },
             { type: "string", name: "menu_deroulant", label: "Fond des menus déroulants", ui: { component: "color" } },
+          ] },
+          { type: "string", name: "alignement", label: "Alignement des textes et boutons sur tout le site", description: "Chaque section peut aussi avoir son propre alignement.", options: [
+            { value: "centre", label: "Centré" }, { value: "gauche", label: "À gauche" },
           ] },
           { type: "boolean", name: "mention_demo", label: "Afficher le bandeau « aperçu »" },
         ],

@@ -4,7 +4,6 @@ description: Le jardin d’enfants Tinkou
 sections:
 - _template: centre
   texte_haut: '## Le jardin d’enfants Tinkou'
-  centre_haut: true
   image: /uploads/540066663.jpg
   largeur_image: 100
   texte: 'Il n’est pas toujours évident de comprendre la différence entre une crèche et un jardin d’enfants. Alors pour ne plus être dans le flou on vous explique l’essentiel !
@@ -47,7 +46,6 @@ sections:
 
 
     Le jardin d’enfants Tinkou dispose d’une salle de jeux, d’une salle de motricité, d’une cuisine (avec possibilité de petit-déjeuner en option) ainsi que d’un jardin extérieur. Ces espaces spacieux et soigneusement aménagés, avec du matériel riche et varié, offrent à l’enfant une multitude d’occasions de découvrir, jouer et apprendre en toute sécurité.'
-  centre: false
   bouton_texte: Qu’est-ce que l’éveil musical et le yoga ludique ?
   bouton_lien: /le-jardin-d-enfants-tinkou/eveil-musical-et-yoga-ludique/
   bouton_style: plein
