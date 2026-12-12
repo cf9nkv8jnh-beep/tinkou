@@ -1,0 +1,295 @@
+# Page admin (Pages CMS : https://app.pagescms.org)
+# Le client modifie : les pages (blocs à ajouter, supprimer, réordonner), le menu, les couleurs, les polices, le logo.
+
+media:
+  input: assets/images
+  output: /assets/images
+  categories: [image]
+  rename: safe
+
+components:
+  fond:
+    type: boolean
+    label: Fond coloré
+    description: Alterne les fonds pour séparer les sections.
+  lien:
+    type: string
+    label: Lien du bouton
+    description: "Une page du site (ex. **/contact/**), un téléphone (**tel:+41270000000**) ou une adresse web complète."
+
+content:
+  - name: pages
+    label: Pages
+    type: collection
+    path: pages
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [ordre, title, permalink]
+      primary: title
+      sort: [ordre, title]
+      default:
+        sort: ordre
+        order: asc
+    fields:
+      - name: ordre
+        label: Ordre dans cette liste
+        type: number
+        description: "Sert seulement à ranger la liste de la page admin (1 = en premier). L'ordre du menu du site se règle dans **Réglages du site → Menu**."
+      - name: title
+        label: Titre de la page
+        type: string
+        required: true
+        description: "Affiché dans l'onglet du navigateur. Après **Save**, le site se met à jour en 1 à 2 minutes : [ouvrir le site](https://cf9nkv8jnh-beep.github.io/tinkou/)."
+      - name: permalink
+        label: Adresse de la page
+        type: string
+        required: true
+        description: "Entre deux barres obliques, sans accent (ex. **/tarifs/**). L'accueil est **/**. Pensez à l'ajouter au menu dans Réglages."
+      - name: description
+        label: Description pour Google
+        type: text
+      - name: sections
+        label: Sections de la page (de haut en bas)
+        description: "La 1re section est tout en haut de la page, la dernière juste avant le pied de page. **Faites glisser** pour changer l'ordre, **+** pour ajouter une section."
+        type: block
+        list: true
+        blocks:
+          - name: banniere
+            label: Grande bannière (photo plein écran avec titre)
+            fields:
+              - { name: titre, label: Titre, type: string, required: true }
+              - { name: sous_titre, label: Sous-titre, type: text }
+              - { name: image, label: Photo de fond, type: image, description: "Format paysage, 1600 px de large idéalement." }
+              - { name: bouton_texte, label: Texte du bouton, type: string }
+              - { name: bouton_lien, component: lien }
+          - name: texte
+            label: Texte de présentation (avec photo à côté)
+            fields:
+              - { name: titre, label: Titre, type: string }
+              - { name: contenu, label: Texte, type: rich-text }
+              - { name: image, label: Photo, type: image }
+              - { name: image_a_gauche, label: Photo à gauche, type: boolean }
+              - { name: bouton_texte, label: Texte du bouton (facultatif), type: string }
+              - { name: bouton_lien, component: lien }
+              - { name: bouton2_texte, label: Texte du 2e bouton (facultatif), type: string }
+              - { name: bouton2_lien, component: lien }
+              - { name: fond_colore, component: fond }
+          - name: centre
+            label: Image et texte centrés (ex. logo avec phrase d'accueil)
+            fields:
+              - { name: image, label: Image, type: image }
+              - { name: largeur_image, label: Largeur de l'image en %, type: number, description: "100 = toute la largeur. Laisser vide pour 100." }
+              - { name: titre, label: Titre, type: string }
+              - { name: texte, label: Texte, type: rich-text }
+              - { name: fond_colore, component: fond }
+          - name: video
+            label: Vidéo (Vimeo ou YouTube)
+            fields:
+              - { name: titre, label: Titre, type: string }
+              - { name: lien, label: Lien de la vidéo, type: string, required: true, description: "Copiez l'adresse de la vidéo, ex. **https://vimeo.com/870365206**" }
+              - { name: fond_colore, component: fond }
+          - name: espaces
+            label: Cartes côte à côte (ex. nos espaces, nos services)
+            fields:
+              - { name: titre, label: Titre, type: string }
+              - { name: intro, label: Introduction, type: text }
+              - name: elements
+                label: Cartes
+                type: object
+                list: true
+                fields:
+                  - { name: titre, label: Titre, type: string, required: true }
+                  - { name: texte, label: Texte, type: rich-text }
+                  - { name: image, label: Photo ou dessin, type: image }
+                  - { name: bouton_texte, label: Texte du lien, type: string }
+                  - { name: bouton_lien, component: lien }
+              - { name: fond_colore, component: fond }
+          - name: prestations
+            label: Liste de prestations et prix
+            fields:
+              - { name: titre, label: Titre, type: string }
+              - { name: intro, label: Introduction, type: text }
+              - name: elements
+                label: Prestations
+                type: object
+                list: true
+                fields:
+                  - { name: nom, label: Nom, type: string, required: true }
+                  - { name: description, label: Description, type: string }
+                  - { name: duree, label: Durée, type: string, description: "Ex. 45 min" }
+                  - { name: prix, label: Prix en CHF, type: string, description: "Seulement le nombre, ex. 75 ou « dès 95 »" }
+              - { name: fond_colore, component: fond }
+          - name: galerie
+            label: Galerie (grille de photos carrées)
+            fields:
+              - { name: titre, label: Titre, type: string }
+              - { name: photos, label: Photos, type: image, list: true }
+              - { name: fond_colore, component: fond }
+          - name: avis
+            label: Avis clients (cartes avec étoiles)
+            fields:
+              - { name: titre, label: Titre, type: string }
+              - name: avis
+                label: Avis
+                type: object
+                list: true
+                fields:
+                  - { name: nom, label: Prénom et initiale, type: string }
+                  - { name: texte, label: Avis, type: text }
+                  - name: note
+                    label: Note
+                    type: select
+                    options:
+                      values: ["5", "4", "3", "2", "1"]
+              - { name: fond_colore, component: fond }
+          - name: equipe
+            label: Équipe (photos rondes avec prénom)
+            fields:
+              - { name: titre, label: Titre, type: string }
+              - name: membres
+                label: Membres
+                type: object
+                list: true
+                fields:
+                  - { name: nom, label: Prénom, type: string }
+                  - { name: role, label: Rôle, type: string }
+                  - { name: photo, label: Photo, type: image }
+              - { name: fond_colore, component: fond }
+          - name: horaires
+            label: Tableau des horaires
+            fields:
+              - { name: titre, label: Titre, type: string }
+              - name: lignes
+                label: Jours
+                type: object
+                list: true
+                fields:
+                  - { name: jours, label: Jour(s), type: string }
+                  - { name: heures, label: Heures, type: string, description: "Ex. 8 h 30 – 18 h 30, ou Fermé" }
+              - { name: remarque, label: Remarque, type: string }
+              - { name: fond_colore, component: fond }
+          - name: faq
+            label: Questions fréquentes (cliquer pour ouvrir)
+            fields:
+              - { name: titre, label: Titre, type: string }
+              - name: questions
+                label: Questions
+                type: object
+                list: true
+                fields:
+                  - { name: question, label: Question, type: string }
+                  - { name: reponse, label: Réponse, type: rich-text }
+              - { name: fond_colore, component: fond }
+          - name: appel
+            label: Bandeau coloré avec bouton (ex. « Prendre rendez-vous »)
+            fields:
+              - { name: titre, label: Titre, type: string, required: true }
+              - { name: texte, label: Texte, type: text }
+              - { name: bouton_texte, label: Texte du bouton, type: string }
+              - { name: bouton_lien, component: lien }
+          - name: contact
+            label: Contact (reprend adresse, téléphone et e-mail des Réglages)
+            fields:
+              - { name: titre, label: Titre, type: string }
+              - { name: texte, label: Texte, type: rich-text }
+              - { name: image, label: Photo, type: image }
+              - { name: fond_colore, component: fond }
+      - name: body
+        label: Texte libre en bas de page (facultatif)
+        type: rich-text
+
+  - name: reglages
+    label: Réglages du site
+    type: file
+    path: _data/reglages.yml
+    fields:
+      - { name: nom, label: Nom du commerce, type: string, required: true, description: "En haut à gauche de chaque page (si pas de logo), dans l'onglet du navigateur et en pied de page." }
+      - { name: slogan, label: Slogan, type: string, description: "En pied de page et dans le titre de l'accueil sur Google." }
+      - { name: logo, label: Logo, type: image, description: "En haut à gauche de chaque page. Facultatif : sans logo, le nom s'affiche en texte." }
+      - name: palette
+        label: Ambiance (fond et texte)
+        description: "Couleur de fond des pages et des sections colorées."
+        type: select
+        options:
+          values:
+            - { value: rose, label: "🌸 Rosé" }
+            - { value: or, label: "🍦 Crème" }
+            - { value: sauge, label: "🌿 Vert très clair" }
+            - { value: nuit, label: "🩵 Bleu très clair" }
+            - { value: terracotta, label: "🍑 Pêche" }
+            - { value: noir, label: "⬜ Blanc pur" }
+            - { value: tinkou, label: "🤍 Blanc et sable" }
+      - name: couleur
+        label: Couleur principale
+        description: "Boutons, liens, étoiles, prix et bandeaux colorés sur tout le site."
+        type: select
+        options:
+          values:
+            - { value: rose-poudre, label: "🌸 Rose poudré" }
+            - { value: framboise, label: "💗 Framboise" }
+            - { value: rouge, label: "🔴 Rouge" }
+            - { value: corail, label: "🪸 Corail" }
+            - { value: terracotta, label: "🧱 Terracotta" }
+            - { value: orange, label: "🟠 Orange" }
+            - { value: moutarde, label: "🟡 Moutarde" }
+            - { value: or, label: "✨ Doré" }
+            - { value: vert-sauge, label: "🌿 Vert sauge" }
+            - { value: vert-foret, label: "🌲 Vert forêt" }
+            - { value: turquoise, label: "🩵 Turquoise" }
+            - { value: bleu-ciel, label: "🔵 Bleu ciel" }
+            - { value: bleu-nuit, label: "🌙 Bleu nuit" }
+            - { value: violet, label: "🟣 Violet" }
+            - { value: lavande, label: "💜 Lavande" }
+            - { value: taupe, label: "🤎 Taupe" }
+            - { value: noir, label: "⚫ Noir" }
+            - { value: noir-pur, label: "⚫ Noir profond" }
+            - { value: sable, label: "🏖️ Sable" }
+      - name: police_titres
+        label: Police des titres
+        description: Tous les titres et le nom du commerce.
+        type: select
+        options:
+          values:
+            - { value: playfair-display, label: Playfair Display (élégante) }
+            - { value: dm-serif-display, label: DM Serif Display (chic) }
+            - { value: lora, label: Lora (classique) }
+            - { value: poppins, label: Poppins (moderne) }
+            - { value: montserrat, label: Montserrat (géométrique) }
+            - { value: inter, label: Inter (sobre) }
+            - { value: roboto, label: Roboto (simple) }
+      - name: police_texte
+        label: Police du texte
+        description: Tout le reste (paragraphes, menu, boutons).
+        type: select
+        options:
+          values:
+            - { value: playfair-display, label: Playfair Display (élégante) }
+            - { value: dm-serif-display, label: DM Serif Display (chic) }
+            - { value: lora, label: Lora (classique) }
+            - { value: poppins, label: Poppins (moderne) }
+            - { value: montserrat, label: Montserrat (géométrique) }
+            - { value: inter, label: Inter (sobre) }
+            - { value: roboto, label: Roboto (simple) }
+      - name: menu
+        label: Menu (en haut de chaque page)
+        description: "Dans l'ordre de gauche à droite. Faites glisser pour changer l'ordre."
+        type: object
+        list: true
+        fields:
+          - { name: texte, label: Texte, type: string }
+          - { name: lien, label: Lien, type: string, description: "Adresse d'une page, ex. **/prestations/**" }
+      - name: bouton_menu
+        label: Bouton coloré à droite du menu
+        type: object
+        fields:
+          - { name: texte, label: Texte, type: string }
+          - { name: lien, component: lien }
+      - { name: adresse, label: Adresse, type: string, description: "En pied de page et dans les sections Contact." }
+      - { name: telephone, label: Téléphone, type: string }
+      - { name: email, label: E-mail, type: string }
+      - { name: instagram, label: Lien Instagram, type: string }
+      - { name: facebook, label: Lien Facebook, type: string }
+      - { name: lien_carte, label: Lien vers la carte (itinéraire), type: string }
+      - { name: mention_demo, label: Afficher « site de démonstration », type: boolean, description: "Bandeau tout en haut. À décocher pour un vrai client." }

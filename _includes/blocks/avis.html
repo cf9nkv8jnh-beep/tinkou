@@ -1,0 +1,16 @@
+{%- assign s = include.s -%}
+<section class="bloc avis{% if s.fond_colore %} fond-2{% endif %}">
+  <div class="conteneur">
+    {%- if s.titre %}<h2>{{ s.titre }}</h2>{% endif %}
+    <div class="cartes">
+      {%- for a in s.avis %}
+      {%- assign n = a.note | default: 5 | plus: 0 -%}
+      <figure class="carte">
+        <div class="etoiles" aria-label="{{ n }} sur 5">{% for i in (1..5) %}{% if i <= n %}★{% else %}☆{% endif %}{% endfor %}</div>
+        <blockquote>{{ a.texte }}</blockquote>
+        <figcaption>{{ a.nom }}</figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

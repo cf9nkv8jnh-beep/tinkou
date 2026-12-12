@@ -1,0 +1,10 @@
+{%- assign s = include.s -%}
+<section class="bloc banniere"{% if s.image and s.image != "" %} style="background-image:url('{{ s.image | relative_url }}')"{% endif %}>
+  <div class="banniere-voile">
+    <div class="conteneur">
+      <h1>{{ s.titre }}</h1>
+      {%- if s.sous_titre %}<p>{{ s.sous_titre }}</p>{% endif %}
+      {%- if s.bouton_texte and s.bouton_texte != "" %}<a class="bouton" href="{% include lien.html url=s.bouton_lien %}">{{ s.bouton_texte }}</a>{% endif %}
+    </div>
+  </div>
+</section>

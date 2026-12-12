@@ -1,0 +1,11 @@
+{%- assign s = include.s -%}
+{%- assign id = s.lien | split: "/" | last | split: "?" | first -%}
+<section class="bloc video{% if s.fond_colore %} fond-2{% endif %}">
+  <div class="conteneur etroit">
+    {%- if s.titre and s.titre != "" %}<h2>{{ s.titre }}</h2>{% endif %}
+    <div class="video-cadre">
+      {%- if s.lien contains "youtu" %}<iframe src="https://www.youtube-nocookie.com/embed/{{ id | remove: 'watch?v=' }}" title="{{ s.titre | default: 'Vidéo' | escape }}" allowfullscreen loading="lazy"></iframe>
+      {%- else %}<iframe src="https://player.vimeo.com/video/{{ id }}?dnt=1" title="{{ s.titre | default: 'Vidéo' | escape }}" allow="fullscreen; picture-in-picture" loading="lazy"></iframe>{% endif %}
+    </div>
+  </div>
+</section>

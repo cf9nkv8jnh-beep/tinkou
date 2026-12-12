@@ -1,0 +1,8 @@
+{%- assign s = include.s -%}
+<section class="bloc appel">
+  <div class="conteneur">
+    <h2>{{ s.titre }}</h2>
+    {%- if s.texte %}<p>{{ s.texte }}</p>{% endif %}
+    {%- if s.bouton_texte and s.bouton_texte != "" %}<a class="bouton clair" href="{% include lien.html url=s.bouton_lien %}">{{ s.bouton_texte }}</a>{% endif %}
+  </div>
+</section>

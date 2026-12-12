@@ -1,0 +1,66 @@
+{%- assign r = site.data.reglages -%}
+{%- assign pal = site.data.palettes[r.palette] | default: site.data.palettes.rose -%}
+{%- assign accent = site.data.couleurs[r.couleur] | default: pal.accent -%}
+{%- assign ft = site.data.polices[r.police_titres] | default: site.data.polices.playfair-display -%}
+{%- assign fx = site.data.polices[r.police_texte] | default: site.data.polices.inter -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.permalink == "/" %}{{ r.nom }} · {{ r.slogan }}{% else %}{{ page.title }} · {{ r.nom }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: r.slogan | escape }}">
+  {%- if r.mention_demo %}<meta name="robots" content="noindex">{% endif %}
+  <style>
+    {%- for f in site.data.polices %}{%- assign p = f[1] -%}{%- if f[0] == r.police_titres or f[0] == r.police_texte -%}
+    {%- for w in p.poids %}
+    @font-face{font-family:"{{ p.nom }}";font-weight:{{ w }};font-display:swap;src:url("{{ '/assets/fonts/' | append: f[0] | append: '-latin-' | append: w | append: '-normal.woff2' | relative_url }}") format("woff2")}
+    {%- endfor %}{%- endif -%}{%- endfor %}
+    :root{--accent:{{ accent }};--fond:{{ pal.fond }};--fond-2:{{ pal.fond2 }};--texte:{{ pal.texte }};--titres:"{{ ft.nom }}",{{ ft.secours }};--corps:"{{ fx.nom }}",{{ fx.secours }}}
+  </style>
+  <link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  {%- if r.mention_demo %}<div class="demo">Aperçu du futur site. Le site actuel reste tinkou.ch.</div>{% endif %}
+  <header class="entete">
+    <a class="marque" href="{{ '/' | relative_url }}">
+      {%- if r.logo and r.logo != "" %}<img src="{{ r.logo | relative_url }}" alt="{{ r.nom | escape }}">{% else %}{{ r.nom }}{% endif -%}
+    </a>
+    <input type="checkbox" id="menu-ouvert" class="menu-case" aria-label="Menu">
+    <label for="menu-ouvert" class="menu-bouton" aria-hidden="true"><span></span></label>
+    <nav class="menu">
+      {%- for m in r.menu %}
+      {%- assign lien = m.lien -%}{%- if lien contains "://" or lien contains ":" -%}{%- else -%}{%- assign lien = m.lien | relative_url -%}{%- endif %}
+      <a href="{{ lien }}"{% if m.lien == page.permalink %} aria-current="page"{% endif %}>{{ m.texte }}</a>
+      {%- endfor %}
+      {%- if r.bouton_menu.texte and r.bouton_menu.texte != "" %}
+      {%- assign lien = r.bouton_menu.lien -%}{%- if lien contains ":" -%}{%- else -%}{%- assign lien = r.bouton_menu.lien | relative_url -%}{%- endif %}
+      <a class="bouton" href="{{ lien }}">{{ r.bouton_menu.texte }}</a>
+      {%- endif %}
+    </nav>
+  </header>
+
+  <main>
+    {%- for s in page.sections %}
+      {%- assign bloc = s._block | append: ".html" -%}
+      {%- include blocks/{{ bloc }} s=s -%}
+    {%- endfor %}
+    {{ content }}
+  </main>
+
+  <footer class="pied">
+    <div class="pied-grille">
+      <div><strong>{{ r.nom }}</strong><br>{{ r.slogan }}</div>
+      <div>{{ r.adresse }}{% if r.lien_carte != "" %}<br><a href="{{ r.lien_carte }}">Itinéraire</a>{% endif %}</div>
+      <div>
+        {%- if r.telephone != "" %}<a href="tel:{{ r.telephone | remove: ' ' }}">{{ r.telephone }}</a><br>{% endif %}
+        {%- if r.email != "" %}<a href="mailto:{{ r.email }}">{{ r.email }}</a><br>{% endif %}
+        {%- if r.instagram != "" %}<a href="{{ r.instagram }}">Instagram</a> {% endif %}
+        {%- if r.facebook != "" %}<a href="{{ r.facebook }}">Facebook</a>{% endif %}
+      </div>
+    </div>
+    <p class="copyright">© {{ 'now' | date: '%Y' }} {{ r.nom }}</p>
+  </footer>
+</body>
+</html>

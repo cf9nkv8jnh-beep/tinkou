@@ -1,0 +1,9 @@
+{%- assign s = include.s -%}
+<section class="bloc galerie{% if s.fond_colore %} fond-2{% endif %}">
+  <div class="conteneur">
+    {%- if s.titre %}<h2>{{ s.titre }}</h2>{% endif %}
+    <div class="grille-photos">
+      {%- for p in s.photos %}<img src="{{ p | relative_url }}" alt="" loading="lazy">{% endfor %}
+    </div>
+  </div>
+</section>

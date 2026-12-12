@@ -1,0 +1,8 @@
+# Polices proposées dans la page admin. Fichiers dans assets/fonts (hébergés sur le site, licence OFL).
+inter:            { nom: Inter, poids: [400, 600, 700], secours: "system-ui, sans-serif" }
+poppins:          { nom: Poppins, poids: [400, 600, 700], secours: "system-ui, sans-serif" }
+montserrat:       { nom: Montserrat, poids: [400, 600, 700], secours: "system-ui, sans-serif" }
+lora:             { nom: Lora, poids: [400, 600, 700], secours: "Georgia, serif" }
+playfair-display: { nom: Playfair Display, poids: [400, 600, 700], secours: "Georgia, serif" }
+dm-serif-display: { nom: DM Serif Display, poids: [400], secours: "Georgia, serif" }
+roboto:           { nom: Roboto, poids: [400, 700], secours: "system-ui, sans-serif" }

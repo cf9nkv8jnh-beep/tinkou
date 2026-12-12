@@ -1,0 +1,10 @@
+{%- assign s = include.s -%}
+<section class="bloc horaires{% if s.fond_colore %} fond-2{% endif %}">
+  <div class="conteneur etroit">
+    {%- if s.titre %}<h2>{{ s.titre }}</h2>{% endif %}
+    <table>
+      {%- for h in s.lignes %}<tr><th>{{ h.jours }}</th><td>{{ h.heures }}</td></tr>{% endfor %}
+    </table>
+    {%- if s.remarque and s.remarque != "" %}<p class="remarque">{{ s.remarque }}</p>{% endif %}
+  </div>
+</section>

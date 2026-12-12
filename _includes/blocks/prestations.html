@@ -1,0 +1,15 @@
+{%- assign s = include.s -%}
+<section class="bloc prestations{% if s.fond_colore %} fond-2{% endif %}">
+  <div class="conteneur">
+    {%- if s.titre %}<h2>{{ s.titre }}</h2>{% endif %}
+    {%- if s.intro %}<p class="intro">{{ s.intro }}</p>{% endif %}
+    <ul class="tarifs">
+      {%- for p in s.elements %}
+      <li>
+        <div><strong>{{ p.nom }}</strong>{% if p.description and p.description != "" %}<span>{{ p.description }}</span>{% endif %}</div>
+        <div class="tarif">{% if p.duree and p.duree != "" %}<span>{{ p.duree }}</span>{% endif %}{% if p.prix and p.prix != "" %}<b>CHF {{ p.prix }}</b>{% endif %}</div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+{%- assign s = include.s -%}
+<section class="bloc equipe{% if s.fond_colore %} fond-2{% endif %}">
+  <div class="conteneur">
+    {%- if s.titre %}<h2>{{ s.titre }}</h2>{% endif %}
+    <div class="cartes">
+      {%- for m in s.membres %}
+      <figure class="membre">
+        {%- if m.photo and m.photo != "" %}<img src="{{ m.photo | relative_url }}" alt="{{ m.nom | escape }}" loading="lazy">{% endif %}
+        <figcaption><strong>{{ m.nom }}</strong>{% if m.role %}<span>{{ m.role }}</span>{% endif %}</figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

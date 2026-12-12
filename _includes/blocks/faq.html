@@ -1,0 +1,9 @@
+{%- assign s = include.s -%}
+<section class="bloc faq{% if s.fond_colore %} fond-2{% endif %}">
+  <div class="conteneur etroit">
+    {%- if s.titre %}<h2>{{ s.titre }}</h2>{% endif %}
+    {%- for q in s.questions %}
+    <details><summary>{{ q.question }}</summary>{{ q.reponse | markdownify }}</details>
+    {%- endfor %}
+  </div>
+</section>

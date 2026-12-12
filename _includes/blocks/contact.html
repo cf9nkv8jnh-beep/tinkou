@@ -1,0 +1,14 @@
+{%- assign s = include.s -%}{%- assign r = site.data.reglages -%}
+<section class="bloc contact{% if s.fond_colore %} fond-2{% endif %}">
+  <div class="conteneur deux-colonnes">
+    <div>
+      {%- if s.titre %}<h2>{{ s.titre }}</h2>{% endif %}
+      {%- if s.texte %}{{ s.texte | markdownify }}{% endif %}
+      <p><strong>Adresse</strong><br>{{ r.adresse }}</p>
+      {%- if r.telephone != "" %}<p><strong>Téléphone</strong><br><a href="tel:{{ r.telephone | remove: ' ' }}">{{ r.telephone }}</a></p>{% endif %}
+      {%- if r.email != "" %}<p><strong>E-mail</strong><br><a href="mailto:{{ r.email }}">{{ r.email }}</a></p>{% endif %}
+      {%- if r.lien_carte != "" %}<p><a class="bouton" href="{{ r.lien_carte }}">Itinéraire</a></p>{% endif %}
+    </div>
+    {%- if s.image and s.image != "" %}<img src="{{ s.image | relative_url }}" alt="" loading="lazy">{% endif %}
+  </div>
+</section>

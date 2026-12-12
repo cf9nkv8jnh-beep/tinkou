@@ -1,0 +1,8 @@
+# Palettes proposées dans la page admin (Réglages → Couleurs)
+rose:     { accent: "#b5646f", fond: "#fffaf8", fond2: "#f6ebe8", texte: "#2d2326" }
+or:       { accent: "#b08d57", fond: "#fbfaf7", fond2: "#f0ebe1", texte: "#1f1d1a" }
+sauge:    { accent: "#6f8f7a", fond: "#fafbf9", fond2: "#e9efea", texte: "#1f2a23" }
+nuit:     { accent: "#3f5f8a", fond: "#f8fafc", fond2: "#e7edf4", texte: "#18202b" }
+terracotta: { accent: "#c0673f", fond: "#fffaf6", fond2: "#f6e7dc", texte: "#2b1f18" }
+noir:     { accent: "#111111", fond: "#ffffff", fond2: "#f2f2f2", texte: "#111111" }
+tinkou:   { accent: "#000000", fond: "#ffffff", fond2: "#e1d6ca", texte: "#323335" }
