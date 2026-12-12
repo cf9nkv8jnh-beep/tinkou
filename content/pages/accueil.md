@@ -65,7 +65,7 @@ sections:
   couleur_fond: sable-clair
 - _template: centre
   image: /uploads/379959078-141-0-141-0.jpg
-  largeur_image: 100
+  largeur_image: 130
 - _template: texte
   titre: Intervenants
   taille_titre: grand
