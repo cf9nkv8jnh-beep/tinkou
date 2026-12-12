@@ -4,7 +4,7 @@ description: 'Horaires Le Jardin d’enfants Tinkou accueille les enfants de 2 a
 sections:
 - _template: texte
   titre: Horaires
-  contenu: "Le Jardin d’enfants Tinkou accueille les enfants de 2 ans 1/2 à 5 ans (1Harmos et 2Harmos y compris) tous les jours du lundi, mardi, mercredi, jeudi et vendredi de \n**7h30 à 12h00** \net les après-midis de \n**13h30 à 18h.\n\n\\** \nAfin de respecter le programme de chaque demi-journée, les arrivées ont lieu le MATIN : entre \n**7h30 et 9h00** \net les départs entre \n**11h15 et 12h00** \n.\n\nL'APRÈS-MIDI les arrivées ont lieu entre \n**13h30 et 14h30** \net les départs dès \n**17h15** \n.\n\nL’équipe reste disponible pour discuter avec les parents sur \n**rendez vous** \n."
+  contenu: "Le Jardin d’enfants Tinkou accueille les enfants de 2 ans 1/2 à 5 ans (1Harmos et 2Harmos y compris) tous les jours du lundi, mardi, mercredi, jeudi et vendredi de \n**7h30 à 12h00** \net les après-midis de \n**13h30 à 18h.**\\\n\nAfin de respecter le programme de chaque demi-journée, les arrivées ont lieu le MATIN : entre \n**7h30 et 9h00** \net les départs entre \n**11h15 et 12h00** \n.\n\nL'APRÈS-MIDI les arrivées ont lieu entre \n**13h30 et 14h30** \net les départs dès \n**17h15** \n.\n\nL’équipe reste disponible pour discuter avec les parents sur \n**rendez vous** \n."
   fond_colore: false
 - _template: texte
   titre: Vacances

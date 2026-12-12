@@ -65,7 +65,7 @@ sections:
   - titre: 'La halte-jeux : le répit parental'
     bouton_texte: La halte-jeux Tinkou
     bouton_lien: /la-halte-jeux-le-repit-parental/
-  - titre: 'Les événements Tinkou :  soirées à thèmes et autres'
+  - titre: 'Les événements Tinkou : soirées à thèmes et autres'
     bouton_texte: Événements Tinkou
     bouton_lien: /evenements/
   fond_colore: false
