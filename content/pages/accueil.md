@@ -58,6 +58,7 @@ sections:
     texte: ''
     _template: centre
   - lien: 'https://vimeo.com/870365206'
+    plein_ecran: true
     _template: video
   - titre: Intervenants
     contenu: |

@@ -118,7 +118,17 @@ function Integration({ s }: { s: any }) {
 function Video({ s }: { s: any }) {
   const lien: string = s.lien || "";
   const id = lien.split("/").pop()?.split("?")[0].replace("watch?v=", "") || "";
-  const src = lien.includes("youtu") ? `https://www.youtube-nocookie.com/embed/${id}` : `https://player.vimeo.com/video/${id}?dnt=1`;
+  const fond = !!s.plein_ecran;
+  const src = lien.includes("youtu")
+    ? `https://www.youtube-nocookie.com/embed/${id}` + (fond ? `?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1` : "")
+    : `https://player.vimeo.com/video/${id}?dnt=1` + (fond ? "&background=1&autoplay=1&loop=1&muted=1" : "");
+  if (fond) {
+    return (
+      <section className="video-plein" data-tina-field={tinaField(s, "lien")}>
+        {id && <iframe src={src} title={s.titre || "Vidéo"} allow="autoplay; fullscreen" tabIndex={-1} />}
+      </section>
+    );
+  }
   return (
     <section className={"bloc video" + (s.fond_colore ? " fond-2" : "")}>
       <div className="conteneur etroit">

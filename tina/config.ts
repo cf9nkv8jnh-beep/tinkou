@@ -97,6 +97,7 @@ const video: Template = {
   fields: [
     { type: "string", name: "titre", label: "Titre" },
     { type: "string", name: "lien", label: "Lien de la vidéo", description: "Ex. https://vimeo.com/870365206" },
+    { type: "boolean", name: "plein_ecran", label: "Pleine largeur, lecture automatique en boucle, sans boutons" },
     { type: "boolean", name: "fond_colore", label: "Fond sable" },
   ],
 };
