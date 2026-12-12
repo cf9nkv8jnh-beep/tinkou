@@ -14,18 +14,41 @@ export default function Cadre({ r, titre, description, children }: any) {
       </Head>
       {r.mention_demo && <div className="demo">Aperçu du futur site. Le site actuel reste tinkou.ch.</div>}
       <header className="entete">
-        <a className="marque" href={img("/")} data-tina-field={tinaField(r, "logo")}>
-          {r.logo ? <img src={img(r.logo)} alt={r.nom} /> : r.nom}
-        </a>
+        {r.logo && (
+          <a className="marque" href={img("/")} data-tina-field={tinaField(r, "logo")}>
+            <img src={img(r.logo)} alt={r.nom} />
+          </a>
+        )}
         <input type="checkbox" id="menu-ouvert" className="menu-case" aria-label="Menu" />
         <label htmlFor="menu-ouvert" className="menu-bouton" aria-hidden="true"><span></span></label>
         <nav className="menu" data-tina-field={tinaField(r, "menu")}>
-          {(r.menu || []).map((m: any, i: number) => m && (
-            <div className="menu-groupe" key={i}>
-              <a href={lienSite(m.lien)}>{m.texte}</a>
-              {(m.sous_menu || []).filter(Boolean).map((sm: any, j: number) => <a className="sous" key={j} href={lienSite(sm.lien)}>{sm.texte}</a>)}
-            </div>
-          ))}
+          <ul>
+            {(r.menu || []).filter(Boolean).map((m: any, i: number) => (
+              <li key={i} className={m.sous_menu?.length ? "a-sous" : ""}>
+                <a href={m.lien ? lienSite(m.lien) : undefined} tabIndex={0}>{m.texte}</a>
+                {!!m.sous_menu?.length && (
+                  <ul className="deroulant">
+                    {m.sous_menu.filter(Boolean).map((sm: any, j: number) => (
+                      <li key={j} className={sm.sous_menu?.length ? "a-sous" : ""}>
+                        <a href={sm.lien ? lienSite(sm.lien) : undefined} tabIndex={0}>{sm.texte}</a>
+                        {!!sm.sous_menu?.length && (
+                          <ul className="deroulant niveau3">
+                            {sm.sous_menu.filter(Boolean).map((ss: any, k: number) => (
+                              <li key={k}><a href={lienSite(ss.lien)}>{ss.texte}</a></li>
+                            ))}
+                          </ul>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="reseaux">
+            {r.facebook && <a href={r.facebook} aria-label="Facebook" data-tina-field={tinaField(r, "facebook")}><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M14 8V6c0-.9.6-1 1-1h2V1.5h-3c-3.3 0-4 2.4-4 4V8H7.5v3.6H10V22h4V11.6h3l.5-3.6z"/></svg></a>}
+            {r.instagram && <a href={r.instagram} aria-label="Instagram" data-tina-field={tinaField(r, "instagram")}><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a>}
+          </div>
         </nav>
       </header>
       <main>{children}</main>

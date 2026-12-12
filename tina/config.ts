@@ -138,6 +138,10 @@ export default defineConfig({
             { type: "object", name: "sous_menu", label: "Sous-menu", list: true, ui: { itemProps: (i) => ({ label: i?.texte }) }, fields: [
               { type: "string", name: "texte", label: "Texte" },
               { type: "string", name: "lien", label: "Lien" },
+              { type: "object", name: "sous_menu", label: "Sous-sous-menu", list: true, ui: { itemProps: (i) => ({ label: i?.texte }) }, fields: [
+                { type: "string", name: "texte", label: "Texte" },
+                { type: "string", name: "lien", label: "Lien" },
+              ] },
             ] },
           ] },
           { type: "string", name: "adresse", label: "Adresse" },

@@ -1,14 +1,92 @@
 {
   "nom": "Tinkou",
-  "logo": "/uploads/logo.jpg",
+  "logo": "",
   "menu": [
+    {
+      "texte": "Tinkou",
+      "lien": "/"
+    },
     {
       "texte": "Les Ateliers pour tous",
       "lien": "/les-ateliers-pour-tous/",
       "sous_menu": [
         {
+          "texte": "Les Ateliers pour tous",
+          "lien": "/les-ateliers-pour-tous/"
+        },
+        {
           "texte": "Les ateliers par intervenant",
-          "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/"
+          "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/",
+          "sous_menu": [
+            {
+              "texte": "Anne-Claude Garcia Vianin",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/anne-claude-garcia-vianin/"
+            },
+            {
+              "texte": "Apéro-couches",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/apero-couches/"
+            },
+            {
+              "texte": "Bélinda Aymon",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/belinda-aymon/"
+            },
+            {
+              "texte": "Bomboncito",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/bomboncito/"
+            },
+            {
+              "texte": "Chrystelle Friendli (Yoga with Armony)",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/chrystelle-friendli-yoga-with-armony/"
+            },
+            {
+              "texte": "Delphine Bec",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/delphine-bec/"
+            },
+            {
+              "texte": "Fanny Trouvé",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/fanny-trouve/"
+            },
+            {
+              "texte": "Gymcâline",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/gymcaline/"
+            },
+            {
+              "texte": "Ieva Melko",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/ieva-melko/"
+            },
+            {
+              "texte": "La Leche Ligue",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/la-leche-league/"
+            },
+            {
+              "texte": "Laurent Nguyen",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/laurent-nguyen/"
+            },
+            {
+              "texte": "Liliana Ferreira",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/liliana-ferreira/"
+            },
+            {
+              "texte": "Miranda Nançoz",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/miranda-nancoz/"
+            },
+            {
+              "texte": "Mélanie Martins",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/melanie-martins/"
+            },
+            {
+              "texte": "Myriam Wolff",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/myriam-wolff/"
+            },
+            {
+              "texte": "Sandra Losio",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/sandra-losio/"
+            },
+            {
+              "texte": "Vanessa Daven",
+              "lien": "/les-ateliers-pour-tous/les-ateliers-par-intervenant/vanessa-daven/"
+            }
+          ]
         },
         {
           "texte": "Agenda des Ateliers",
@@ -20,6 +98,10 @@
       "texte": "Le Jardin d'enfants Tinkou",
       "lien": "/le-jardin-d-enfants-tinkou/",
       "sous_menu": [
+        {
+          "texte": "Le Jardin d'enfants Tinkou",
+          "lien": "/le-jardin-d-enfants-tinkou/"
+        },
         {
           "texte": "Horaires et Tarifs Jardin d’enfants",
           "lien": "/le-jardin-d-enfants-tinkou/horaires-et-tarifs-jardin-d-enfants/"
@@ -43,20 +125,26 @@
       "lien": "/la-halte-jeux-le-repit-parental/"
     },
     {
-      "texte": "Événements",
-      "lien": "/evenements/"
-    },
-    {
-      "texte": "Bons cadeaux",
-      "lien": "/bons-cadeaux/"
-    },
-    {
-      "texte": "A propos",
-      "lien": "/a-propos/"
-    },
-    {
-      "texte": "Infos pratiques",
-      "lien": "/infos-pratiques/"
+      "texte": "Plus d'infos",
+      "lien": "",
+      "sous_menu": [
+        {
+          "texte": "Événements",
+          "lien": "/evenements/"
+        },
+        {
+          "texte": "Bons cadeaux",
+          "lien": "/bons-cadeaux/"
+        },
+        {
+          "texte": "A propos",
+          "lien": "/a-propos/"
+        },
+        {
+          "texte": "Infos pratiques",
+          "lien": "/infos-pratiques/"
+        }
+      ]
     }
   ],
   "adresse": "Rue de la Pelouse 2, 1950 Sion",
