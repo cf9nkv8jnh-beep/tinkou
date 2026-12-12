@@ -1,0 +1,69 @@
+---
+title: Bienvenue
+description: Deux espaces dans un lieu de rencontre, de ressources, de partage et d’accompagnement pour les enfants et les familles.
+sections:
+  - _template: centre
+    image: /uploads/logo-grand.jpg
+    largeur_image: 96
+    texte: |
+      Deux espaces dans un lieu de rencontre,\
+      de ressources, de partage et d’accompagnement
+
+      pour les enfants et les familles.
+  - _template: texte
+    titre: Le concept
+    contenu: |
+      **Tinkou** se veut un lieu de ressources familiales, offrant d'une part un espace dédié à des ateliers, des cours parents-enfants, des cafés-parents et des rencontres thématiques, et d'autre part un espace jardin d'enfants pour les enfants d'âge préscolaire ainsi qu'une halte-jeux ouverte deux fois par semaine. Le tout dans l'objectif de contribuer au bien-être et à l'épanouissement des familles.
+    image: /uploads/concept.jpg
+    image_a_gauche: false
+  - _template: texte
+    titre: L’espace jardin d’enfants
+    contenu: |
+      Le jardin d’enfants est une structure d’éveil préscolaire conçue pour préparer les enfants de **2 ans et demi à 5 ans** à leur entrée à l’école. Les élèves de **1H**armos et **2H**armos sont également les bienvenus pendant leurs matinées de congé ! Ce lieu de vie fonctionne comme une petite classe, avec la possibilité d’un petit-déjeuner en option, mais sans repas de midi ni sieste.
+
+      Son programme éducatif propose des cours hebdomadaires d'éveil musical et de yoga ludique. Le jardin d'enfants Tinkou est ouvert tous les matins, du **lundi au vendredi**, de **7h30 à 12h**, ainsi que les après-midis de **13h30 à 18h**.
+
+      L'espace jardin d'enfants est également utilisé les lundis après-midi et mercredi après-midi pour notre **"Halte-jeux : le répit parental"** qui fonctionne comme une garde d'enfants ponctuelle et de dépannage pour les parents qui ont besoin de se rendre à un rdv ou d'un temps pour soi.
+    image: /uploads/jardin-d-enfants.jpg
+    image_a_gauche: true
+    bouton_texte: Le Jardin d'enfants
+    bouton_lien: https://www.tinkou.ch/le-jardin-d-enfants-tinkou/
+    bouton2_texte: Horaires et tarifs Jardin d'enfants
+    bouton2_lien: https://www.tinkou.ch/le-jardin-d-enfants-tinkou/horaires-et-tarifs-jardin-d-enfants/
+  - _template: texte
+    titre: L’espace ateliers
+    contenu: |
+      Cet espace propose des ateliers, cours, soirées thématiques et des café-parents tels que des ateliers d'éveil, de psychomotricité, de yoga pour enfants, pour adultes et parents-enfants, yoga pré et post natal, ateliers créatifs, ateliers contes pour les familles, ateliers de cuisine, ateliers d'accompagnement parental, soirées papas, etc.
+    image: /uploads/ateliers.jpg
+    image_a_gauche: false
+    bouton_texte: Les Ateliers pour tous
+    bouton_lien: https://www.tinkou.ch/les-ateliers-pour-tous/
+  - _template: texte
+    titre: "La Halte-jeux : le répit parental"
+    contenu: |
+      Vous êtes parent d'un enfant entre 2 ans 1/2 et 6 ans ? Vous ressentez le besoin de prendre du temps pour vous ressourcer, vous rendre à un rdv ou effectuer votre activité préférée ? La Halte-jeux est un accueil occasionnel et ponctuel, assuré par des professionnelles de l'enfance, qui vous offre la possibilité de pouvoir bénéficier d'un temps pour vous et offre à votre enfant un espace de jeu libre.
+    image: /uploads/halte-jeux.jpg
+    image_a_gauche: true
+    bouton_texte: La Halte-jeux
+    bouton_lien: https://www.tinkou.ch/la-halte-jeux-le-repit-parental/
+  - _template: texte
+    contenu: |
+      **Tinkou** a comme mission de soutenir et d'accompagner les enfants et les familles dans leur parentalité. Notre objectif est de leur offrir en un seul lieu, une solution de garde et de développement pour leurs enfants ainsi que des moments privilégiés avec eux, avec des professionnels et entre pairs. L'enfant et tout ce qui est en lien avec la parentalité sont au centre de nos intérêts.
+    image: /uploads/mission.jpg
+    image_a_gauche: true
+    fond_colore: true
+  - _template: centre
+    image: /uploads/tinkou-definition.jpg
+    largeur_image: 70
+  - _template: video
+    lien: https://vimeo.com/870365206
+  - _template: texte
+    titre: Intervenants
+    contenu: |
+      Si vous cherchez un endroit pour donner un cours, un atelier, une conférence ou toute autre activité, nous avons à disposition une salle de 60m2 à louer ! Pour connaître nos tarifs de location, n'hésitez pas à nous contacter.
+    image: /uploads/intervenants.jpg
+    image_a_gauche: false
+    bouton_texte: Nous écrire
+    bouton_lien: mailto:info@tinkou.ch
+    fond_colore: true
+---

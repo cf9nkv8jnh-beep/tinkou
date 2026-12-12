@@ -1,33 +1,25 @@
-# Modèle « site commerçant » modifiable par blocs
+# Site Tinkou (TinaCMS)
 
-Site Jekyll hébergé gratuitement sur GitHub Pages, modifiable sans code via Pages CMS (https://app.pagescms.org).
+Page d'accueil de tinkou.ch, modifiable directement sur la page grâce à TinaCMS :
+on clique sur un texte ou une photo et le champ s'ouvre à gauche, on fait glisser les sections pour changer l'ordre.
 
-## Ce que le client peut faire seul
+- Contenu de l'accueil : `content/pages/accueil.md`
+- Logo, menu, coordonnées : `content/reglages/reglages.json`
+- Photos : `public/uploads/`
+- Mise en page : `components/`, styles : `styles/site.css`
 
-- Créer, renommer et supprimer des **pages**.
-- Dans chaque page, **ajouter, supprimer et réordonner des sections** : bannière, texte et photo, prestations et prix, galerie, avis, équipe, horaires, FAQ, bandeau d'appel, contact.
-- Modifier le **menu** et le bouton de réservation.
-- Choisir les **couleurs** (6 palettes ou une couleur sur mesure), les **polices** (6 au choix) et le **logo**.
-- Modifier tous les textes, photos, prix, horaires et coordonnées.
+## Éditeur en ligne
 
-Le design (`_layouts`, `_includes`, `assets/style.css`) reste sous ton contrôle : le client ne peut pas le casser.
+Adresse : https://cf9nkv8jnh-beep.github.io/tinkou/admin/index.html#/~/tinkou/
 
-## Mise en ligne d'un nouveau client
+Nécessite un projet Tina Cloud (gratuit jusqu'à 2 utilisateurs) relié à ce dépôt, puis dans GitHub → Settings → Secrets and variables → Actions :
+- variable `TINA_CLIENT_ID` (Client ID du projet Tina Cloud)
+- secret `TINA_TOKEN` (jeton « Content » en lecture seule)
 
-1. Crée un dépôt **public** à partir de ce modèle (bouton « Use this template » si le dépôt est marqué comme modèle).
-2. Dans `_config.yml`, mets `baseurl: "/nom-du-depot"` (ou `""` avec un nom de domaine).
-3. Settings → Pages → Source : **Deploy from a branch**, branche `main`, dossier `/ (root)`. GitHub construit le site tout seul, sans configuration.
-4. Sur app.pagescms.org, ouvre le dépôt et invite l'e-mail du client.
-5. Dans Réglages, décoche « Afficher site de démonstration ».
+## En local
 
-## Fichiers
-
-| Dossier | Rôle |
-|---|---|
-| `pages/` | une page par fichier, avec ses sections |
-| `_data/reglages.yml` | nom, logo, couleurs, polices, menu, coordonnées |
-| `_data/palettes.yml`, `_data/polices.yml` | choix proposés dans la page admin |
-| `_includes/blocks/` | le gabarit de chaque type de section |
-| `assets/` | style, polices (licence OFL, hébergées sur le site) et images |
-
-Les images de démonstration sont des illustrations SVG créées pour ce modèle (libres de droits).
+```
+npm install
+npm run dev
+```
+Puis http://localhost:3000/tinkou/admin/index.html#/~/tinkou/

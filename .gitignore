@@ -1,2 +1,6 @@
-.jekyll-cache/
-_site/
+node_modules
+.next
+out
+public/admin
+tina/__generated__
+.env

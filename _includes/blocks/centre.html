@@ -1,8 +1,0 @@
-{%- assign s = include.s -%}
-<section class="bloc centre{% if s.fond_colore %} fond-2{% endif %}">
-  <div class="conteneur etroit">
-    {%- if s.image and s.image != "" %}<img src="{{ s.image | relative_url }}" alt="{{ s.titre | default: '' | escape }}"{% if s.largeur_image %} style="max-width:{{ s.largeur_image }}%"{% endif %}>{% endif %}
-    {%- if s.titre and s.titre != "" %}<h2>{{ s.titre }}</h2>{% endif %}
-    {%- if s.texte and s.texte != "" %}<div class="centre-texte">{{ s.texte | markdownify }}</div>{% endif %}
-  </div>
-</section>
