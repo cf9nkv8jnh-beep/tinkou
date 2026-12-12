@@ -1,8 +1,11 @@
 import Head from "next/head";
+import { useRouter } from "next/router";
 import { tinaField } from "tinacms/dist/react";
 import { img, lienSite } from "../lib/chemin";
 
 export default function Cadre({ r, titre, description, children }: any) {
+  const chemin = (useRouter().asPath.split(/[?#]/)[0].replace(/\/?$/, "/"));
+  const actif = (l?: string) => !!l && l.startsWith("/") && (l === "/" ? chemin === "/" : chemin.startsWith(l));
   return (
     <>
       <Head>
@@ -25,7 +28,7 @@ export default function Cadre({ r, titre, description, children }: any) {
           <ul>
             {(r.menu || []).filter(Boolean).map((m: any, i: number) => (
               <li key={i} className={m.sous_menu?.length ? "a-sous" : ""}>
-                <a href={m.lien ? lienSite(m.lien) : undefined} tabIndex={0}>{m.texte}</a>
+                <a href={m.lien ? lienSite(m.lien) : undefined} tabIndex={0} aria-current={actif(m.lien) || (m.sous_menu || []).some((x: any) => actif(x?.lien)) ? "page" : undefined}>{m.texte}</a>
                 {!!m.sous_menu?.length && (
                   <ul className="deroulant">
                     {m.sous_menu.filter(Boolean).map((sm: any, j: number) => (
