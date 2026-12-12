@@ -35,6 +35,17 @@ const texte: Template = {
   ],
 };
 
+const galerie: Template = {
+  name: "galerie",
+  label: "Galerie de photos",
+  ui: { itemProps: (i) => ({ label: "Galerie : " + (i?.titre || "photos") }) },
+  fields: [
+    { type: "string", name: "titre", label: "Titre" },
+    { type: "image", name: "photos", label: "Photos (faites glisser pour changer l'ordre)", list: true },
+    { type: "boolean", name: "fond_colore", label: "Fond sable" },
+  ],
+};
+
 const video: Template = {
   name: "video",
   label: "Vidéo (Vimeo ou YouTube)",
@@ -65,7 +76,7 @@ export default defineConfig({
         fields: [
           { type: "string", name: "title", label: "Titre (onglet du navigateur)", isTitle: true, required: true },
           { type: "string", name: "description", label: "Description pour Google", ui: { component: "textarea" } },
-          { type: "object", name: "sections", label: "Sections (faites glisser pour changer l'ordre)", list: true, templates: [centre, texte, video] },
+          { type: "object", name: "sections", label: "Sections (faites glisser pour changer l'ordre)", list: true, templates: [centre, texte, galerie, video] },
         ],
       },
       {

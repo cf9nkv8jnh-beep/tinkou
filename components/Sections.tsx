@@ -35,6 +35,19 @@ function Texte({ s }: { s: any }) {
   );
 }
 
+function Galerie({ s }: { s: any }) {
+  return (
+    <section className={"bloc galerie" + (s.fond_colore ? " fond-2" : "")}>
+      <div className="conteneur">
+        {s.titre && <h2 data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
+        <div className="grille-photos">
+          {(s.photos || []).map((ph: string, i: number) => ph && <img key={i} src={img(ph)} alt="" loading="lazy" data-tina-field={tinaField(s, "photos", i)} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Video({ s }: { s: any }) {
   const lien: string = s.lien || "";
   const id = lien.split("/").pop()?.split("?")[0].replace("watch?v=", "") || "";
@@ -57,7 +70,7 @@ export default function Sections({ sections }: { sections: any[] }) {
       {(sections || []).map((s, i) => {
         if (!s) return null;
         const t = s.__typename?.split("Sections").pop()?.toLowerCase();
-        const C = t === "centre" ? Centre : t === "texte" ? Texte : t === "video" ? Video : null;
+        const C = t === "centre" ? Centre : t === "texte" ? Texte : t === "video" ? Video : t === "galerie" ? Galerie : null;
         return C ? <div key={i} data-tina-field={tinaField(s)}><C s={s} /></div> : null;
       })}
     </>
