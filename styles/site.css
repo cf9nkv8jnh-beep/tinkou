@@ -486,3 +486,11 @@ main .riche li{line-height:1.5}
   .menu>ul>li>a::before{display:none}
   .menu .deroulant li>a{line-height:1.4;padding:6px 0;white-space:normal}
 }
+
+/* Petites flèches du menu qui pivotent à l'ouverture */
+@media (min-width:761px){
+  .menu>ul>li.a-sous>a::after{transition:transform .25s ease;transform-origin:50% 50%}
+  .menu>ul>li.a-sous:hover>a::after,.menu>ul>li.a-sous:focus-within>a::after{transform:rotate(180deg)}
+  .deroulant .a-sous>a::after{transition:transform .25s ease;transform:rotate(-90deg)}
+  .deroulant .a-sous:hover>a::after,.deroulant .a-sous:focus-within>a::after{transform:rotate(90deg)}
+}
