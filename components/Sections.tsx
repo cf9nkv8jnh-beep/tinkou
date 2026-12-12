@@ -13,7 +13,8 @@ const FONDS: Record<string, string> = {
   brun: "var(--brun)",
 };
 const ALIGNE: Record<string, any> = { centre: { "--aligne": "center", "--ul-marge": "auto" }, gauche: { "--aligne": "left", "--ul-marge": "0" } };
-const fond = (s: any, defaut = "blanc") => ({ background: FONDS[s.couleur_fond || (s.fond_colore ? "sable-clair" : defaut)] || FONDS.blanc, ...(ALIGNE[s.alignement] || {}) } as any);
+const MOTIF = () => { const m = `url(${img("/uploads/motif-fleurs.png")})`; return { backgroundImage: `${m},${m}`, backgroundRepeat: "no-repeat", backgroundPosition: "left -90px top -70px, right -90px bottom -70px", backgroundSize: "380px auto" }; };
+const fond = (s: any, defaut = "blanc") => ({ backgroundColor: FONDS[s.couleur_fond || (s.fond_colore ? "sable-clair" : defaut)] || FONDS.blanc, ...(s.motif ? MOTIF() : {}), ...(ALIGNE[s.alignement] || {}) } as any);
 const classeTitre = (s: any) => (s.taille_titre === "grand" ? " titre-grand" : s.taille_titre === "petit" ? " titre-petit" : "");
 const Riche = ({ o, champ, className = "" }: { o: any; champ: string; className?: string }) =>
   o?.[champ] ? <div className={"riche " + className} data-tina-field={tinaField(o, champ)}><TinaMarkdown content={o[champ]} /></div> : null;

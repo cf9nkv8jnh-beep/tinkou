@@ -3,6 +3,7 @@ title: Bienvenue
 description: Deux espaces dans un lieu de rencontre, de ressources, de partage et d’accompagnement pour les enfants et les familles.
 sections:
 - _template: centre
+  motif: true
   image: /uploads/379830458.jpg
   largeur_image: 96
   texte: 'Deux espaces dans un lieu de rencontre,\
@@ -61,7 +62,7 @@ sections:
   couleur_fond: sable-clair
 - _template: centre
   image: /uploads/379959078-141-0-141-0.jpg
-  largeur_image: 100
+  largeur_image: 130
 - _template: texte
   titre: Intervenants
   taille_titre: grand

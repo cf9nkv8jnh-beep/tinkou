@@ -161,5 +161,6 @@
     "brun": "#aa8a68",
     "menu_deroulant": "#cfbda9"
   },
-  "mention_demo": true
+  "mention_demo": true,
+  "motif_pied": true
 }

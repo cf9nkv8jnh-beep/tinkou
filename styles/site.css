@@ -514,3 +514,18 @@ main section .questionnaire form :is(p,h3,.riche){text-align:left}
 /* Listes à puces centrées aussi dans les cartes */
 main section.espaces:not(.equipe) .carte .riche :is(ul,ol){margin-left:var(--ul-marge,auto);margin-right:var(--ul-marge,auto)}
 main section .carte-titre{display:table;margin-left:var(--ul-marge,auto);margin-right:var(--ul-marge,auto);text-align:left}
+
+/* Motif de fleurs : les photos à fond blanc se fondent dans le motif */
+[style*="motif-fleurs"] img{mix-blend-mode:multiply}
+.pied.avec-motif{background-repeat:no-repeat;background-position:left -90px top -60px,right -90px bottom -60px;background-size:340px auto}
+/* Formulaire compact */
+.questionnaire.compact .conteneur{max-width:680px}
+.questionnaire.compact h2{font-size:clamp(1.4rem,2.2vw,1.9rem)}
+.questionnaire.compact .q-carte{padding:28px 32px 24px}
+.questionnaire.compact .q-carte,.questionnaire.compact .q-option,.questionnaire.compact .q-carte legend,.questionnaire.compact .q-progression{font-size:16px}
+.questionnaire.compact .q-carte legend{margin-bottom:.8rem}
+.questionnaire.compact .q-option{padding:.45rem .2rem;gap:.9rem}
+.questionnaire.compact .q-notes button{font-size:1.9rem}
+/* Bouton son : discret quand la souris n est pas dessus */
+.video-son{opacity:.6;transition:opacity .3s ease,background .2s}
+.video-son:hover,.video-son:focus-visible{opacity:1}

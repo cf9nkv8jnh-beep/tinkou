@@ -18,6 +18,7 @@ const apparence = [
   { type: "string" as const, name: "alignement", label: "Alignement du texte et des boutons", description: "Vide = comme le reste du site (réglé dans Réglages)", options: [
     { value: "centre", label: "Centré" }, { value: "gauche", label: "À gauche" },
   ] },
+  { type: "boolean" as const, name: "motif", label: "Motif de fleurs en transparence (dans les coins)" },
   { type: "string" as const, name: "taille_titre", label: "Taille du titre", options: [
     { value: "normal", label: "Normale" }, { value: "grand", label: "Très grand" }, { value: "petit", label: "Petit" },
   ] },
@@ -31,7 +32,7 @@ const boutons = [
   { ...lien, name: "bouton2_lien", label: "Lien du 2e bouton" },
   { type: "string" as const, name: "bouton2_style", label: "Style du 2e bouton", options: styleBouton },
 ];
-const largeur = { type: "number" as const, name: "largeur_image", label: "Largeur de l'image (%)", description: "100 = toute la largeur de la colonne" };
+const largeur = { type: "number" as const, name: "largeur_image", label: "Largeur de l'image (%)", description: "100 = taille normale. Dans une colonne centrée, jusqu’à 140 pour agrandir." };
 const debut = (t: any) => (typeof t === "string" ? t : JSON.stringify(t || "")).replace(/[#*"{}\[\]]|\\n/g, " ").replace(/\s+/g, " ").trim().slice(0, 40);
 
 const centre: Template = {
@@ -180,6 +181,7 @@ const questionnaire: Template = {
   label: "Formulaire en étapes (retour d'expérience)",
   ui: { itemProps: (i) => ({ label: "Formulaire : " + (i?.titre || "") }) },
   fields: [
+    { type: "string", name: "taille", label: "Taille du formulaire", options: [{ value: "compact", label: "Compact" }, { value: "grand", label: "Grand" }] },
     { type: "string", name: "titre", label: "Titre" },
     { type: "rich-text", name: "intro", label: "Introduction" },
     { type: "object", name: "questions", label: "Questions (une par étape, faites glisser pour changer l'ordre)", list: true,
@@ -264,6 +266,7 @@ export default defineConfig({
           { type: "string", name: "alignement", label: "Alignement des textes et boutons sur tout le site", description: "Chaque section peut aussi avoir son propre alignement.", options: [
             { value: "centre", label: "Centré" }, { value: "gauche", label: "À gauche" },
           ] },
+          { type: "boolean", name: "motif_pied", label: "Motif de fleurs dans le pied de page" },
           { type: "boolean", name: "mention_demo", label: "Afficher le bandeau « aperçu »" },
         ],
       },

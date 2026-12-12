@@ -34,7 +34,7 @@ export default function Questionnaire({ s, style }: { s: any; style: any }) {
   };
 
   return (
-    <section className="bloc questionnaire" style={style}>
+    <section className={"bloc questionnaire" + (s.taille === "grand" ? "" : " compact")} style={style}>
       <div className="conteneur moyen">
         {s.titre && <h2 data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
         {s.intro && <div className="intro-q" data-tina-field={tinaField(s, "intro")}><TinaMarkdown content={s.intro} /></div>}
