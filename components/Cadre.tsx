@@ -54,11 +54,11 @@ export default function Cadre({ r, titre, description, children, pages }: any) {
                   <ul className="deroulant">
                     {m.sous_menu.filter((x: any) => x && existe(x.lien)).map((sm: any, j: number) => (
                       <li key={j} className={sm.sous_menu?.length ? "a-sous" : ""}>
-                        <a href={sm.lien ? lienSite(sm.lien) : undefined} tabIndex={0}>{sm.texte}</a>
+                        <a href={sm.lien ? lienSite(sm.lien) : undefined} tabIndex={0} aria-current={sm.lien && sm.lien === chemin ? "page" : undefined}>{sm.texte}</a>
                         {!!sm.sous_menu?.length && (
                           <ul className="deroulant niveau3">
                             {sm.sous_menu.filter((x: any) => x && existe(x.lien)).map((ss: any, k: number) => (
-                              <li key={k}><a href={lienSite(ss.lien)}>{ss.texte}</a></li>
+                              <li key={k}><a href={lienSite(ss.lien)} aria-current={ss.lien === chemin ? "page" : undefined}>{ss.texte}</a></li>
                             ))}
                           </ul>
                         )}
@@ -87,8 +87,8 @@ export default function Cadre({ r, titre, description, children, pages }: any) {
           {r.instagram && <a href={r.instagram} aria-label="Instagram" data-tina-field={tinaField(r, "instagram")}>{ICONE_IG}</a>}
         </div>
         <p className="pied-liens">
-          <a href={lienSite("/mentions-legales/")}>Mentions légales</a>
-          <a href={lienSite("/politique-de-confidentialite/")}>Politique de confidentialité</a>
+          <a href={lienSite("/mentions-legales/")} aria-current={chemin === "/mentions-legales/" ? "page" : undefined}>Mentions légales</a>
+          <a href={lienSite("/politique-de-confidentialite/")} aria-current={chemin === "/politique-de-confidentialite/" ? "page" : undefined}>Politique de confidentialité</a>
         </p>
       </footer>
     </>
