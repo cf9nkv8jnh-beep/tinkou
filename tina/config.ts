@@ -42,6 +42,7 @@ const centre: Template = {
   fields: [
     { type: "string", name: "titre", label: "Titre" },
     { type: "rich-text", name: "texte_haut", label: "Texte au-dessus de l'image" },
+    { type: "boolean", name: "centre_haut", label: "Centrer le texte au-dessus de l'image" },
     { type: "image", name: "image", label: "Image" },
     largeur,
     { type: "boolean", name: "manuscrit_actif", label: "Remplacer l'image par un titre écrit à la main (animé)", description: "Décochez pour revenir à l'image d'origine." },

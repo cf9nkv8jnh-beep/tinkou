@@ -158,5 +158,6 @@
     "menu_deroulant": "#cfbda9"
   },
   "mention_demo": true,
-  "motif_pied": false
+  "motif_pied": false,
+  "alignement": "gauche"
 }

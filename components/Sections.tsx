@@ -14,7 +14,8 @@ const FONDS: Record<string, string> = {
 };
 const ALIGNE: Record<string, any> = { centre: { "--aligne": "center", "--ul-marge": "auto" }, gauche: { "--aligne": "left", "--ul-marge": "0" } };
 const MOTIF = () => ({ backgroundImage: `url(${img("/uploads/motif-fleurs.png")}),url(${img("/uploads/motif-fleurs-2.png")})`, backgroundRepeat: "no-repeat", backgroundPosition: "left top, right bottom", backgroundSize: "clamp(160px, 24vw, 340px) auto" });
-const fond = (s: any, defaut = "blanc") => ({ backgroundColor: FONDS[s.couleur_fond || (s.fond_colore ? "sable-clair" : defaut)] || FONDS.blanc, ...(s.motif ? MOTIF() : {}), ...(ALIGNE[s.alignement] || {}) } as any);
+const SURVOL: Record<string, string> = { blanc: "#e6e6e6", "sable-clair": "#cbc1b6", sable: "#baaa98", "brun-clair": "#c3ad95", brun: "#c3ad95" };
+const fond = (s: any, defaut = "blanc") => ({ backgroundColor: FONDS[s.couleur_fond || (s.fond_colore ? "sable-clair" : defaut)] || FONDS.blanc, "--bouton2-survol": SURVOL[s.couleur_fond || (s.fond_colore ? "sable-clair" : defaut)] || "#e6e6e6", ...(s.motif ? MOTIF() : {}), ...(ALIGNE[s.alignement] || {}) } as any);
 const classeTitre = (s: any) => (s.taille_titre === "grand" ? " titre-grand" : s.taille_titre === "petit" ? " titre-petit" : "");
 const Riche = ({ o, champ, className = "" }: { o: any; champ: string; className?: string }) =>
   o?.[champ] ? <div className={"riche " + className} data-tina-field={tinaField(o, champ)}><TinaMarkdown content={o[champ]} /></div> : null;
@@ -54,7 +55,7 @@ function Centre({ s }: { s: any }) {
       <div className="conteneur">
         {s.titre && <h2 className={"centre-titre" + classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
         <Riche o={s} champ="texte_haut" className={"colonne haut" + (s.centre_haut ? " aligne-centre" : "")} />
-        {s.manuscrit_actif && s.titre_manuscrit ? <TitreManuscrit s={s} /> : s.image && <img className="centre-image" src={img(s.image)} alt="" style={{ maxWidth: "min(100%, " + (s.largeur_image || 100) * 7.3 + "px)", maxHeight: Math.max(548, (s.largeur_image || 100) * 8.8) + "px" }} data-tina-field={tinaField(s, "image")} />}
+        {s.manuscrit_actif && s.titre_manuscrit ? <TitreManuscrit s={s} /> : s.image && <img className="centre-image" src={img(s.image)} alt="" style={{ maxWidth: "min(100%, " + (s.largeur_image || 100) * 7.3 + "px)", maxHeight: 548 * Math.max(1, (s.largeur_image || 100) / 100) + "px" }} data-tina-field={tinaField(s, "image")} />}
         <Riche o={s} champ="texte" className={"colonne centre-texte" + (s.centre ? " aligne-centre" : "")} />
         <Boutons s={s} className={"colonne" + (s.centre ? " aligne-centre" : "")} />
       </div>

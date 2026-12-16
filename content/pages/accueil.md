@@ -59,7 +59,7 @@ sections:
 - _template: centre
   texte: '**Tinkou** a comme mission de soutenir et d''accompagner les enfants et les familles dans leur parentalité. Notre objectif est de leur offrir en un seul lieu, une solution de garde et de développement pour leurs enfants ainsi que des moments privilégiés avec eux, avec des professionnels et entre pairs. L''enfant et tout ce qui est en lien avec la parentalité sont au centre de nos intérêts.'
   image: /uploads/379830406-4-0-0-0.jpg
-  largeur_image: 100
+  largeur_image: 160
   couleur_fond: sable-clair
 - _template: centre
   image: /uploads/tinkou-definition-hd.png

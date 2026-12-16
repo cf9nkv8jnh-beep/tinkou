@@ -4,6 +4,7 @@ description: Le jardin d’enfants Tinkou
 sections:
 - _template: centre
   alignement: gauche
+  centre_haut: true
   texte_haut: '## Le jardin d’enfants Tinkou'
   image: /uploads/540066663.jpg
   largeur_image: 100
@@ -105,7 +106,7 @@ sections:
     image: /uploads/551019202.webp
   couleur_fond: sable-clair
 - _template: temoignages
-  alignement: gauche
+  alignement: centre
   avis:
   - texte: '## Paroles de parents
 
@@ -158,7 +159,7 @@ sections:
 
       « Ce que j''aime dans le jardin d''enfants Tinkou, c''est que chaque enfant est vraiment respecté tel qu''il est. J''ai pu choisir le rythme d''intégration de mon enfant, sans pression, avec toute la bienveillance nécessaire. Je me sens en confiance et c''est rare pour moi de pouvoir dire ça d''une structure d''accueil.»'
 - _template: galerie
-  alignement: gauche
+  alignement: centre
   titre: Le jardin d’enfants en images
   photos:
   - /uploads/426921979.jpg

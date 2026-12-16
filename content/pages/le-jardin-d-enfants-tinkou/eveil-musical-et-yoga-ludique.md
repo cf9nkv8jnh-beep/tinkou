@@ -20,7 +20,6 @@ sections:
 
 
     Au jardin d’enfants Tinkou, Véronica se réjouit d’animer tous les **MARDIS MATIN** l’éveil musical pour les enfants présents ce jour là ! Véronica est éducatrice, elle joue du piano depuis son enfance et a suivi différentes formations à l’éveil musical des tout petits.'
-  centre: false
 - _template: centre
   texte_haut: '## Le Yoga ludique. Quésako ?'
   centre_haut: true
@@ -36,7 +35,6 @@ sections:
 
 
     Au jardin d’enfants Tinkou, Véronica se réjouit d’animer tous les **JEUDIS MATIN** le yoga ludique pour les enfants présents ce jour là ! Véronica est éducatrice, pratique le yoga parents-enfants, la pleine conscience et a suivi une formation de yoga pour enfants.'
-  centre: false
   bouton_texte: Horaires et Tarifs Jardin d'enfants
   bouton_lien: /le-jardin-d-enfants-tinkou/horaires-et-tarifs-jardin-d-enfants/
   bouton_style: plein

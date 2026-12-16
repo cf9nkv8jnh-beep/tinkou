@@ -13,7 +13,7 @@ sections:
 
 
     Pour une meilleure visualisation de notre **agenda Google** un affichage sur un écran d''ordinateur est souhaité.'
-  centre: true
+  alignement: centre
 - _template: centre
   image: /uploads/556186388.jpg
   largeur_image: 100
