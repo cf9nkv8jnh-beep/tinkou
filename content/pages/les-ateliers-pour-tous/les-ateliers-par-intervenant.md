@@ -4,6 +4,7 @@ description: Les ateliers par intervenant.e
 sections:
 - _template: liste
   disposition: lignes
+  alignement: gauche
   intro: '## Les ateliers par intervenant.e'
   elements:
   - texte: '### Anne-Claude Garcia Vianin'

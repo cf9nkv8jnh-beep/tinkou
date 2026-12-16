@@ -57,8 +57,8 @@ export default function Cadre({ r, titre, description, children, pages }: any) {
                         <a href={sm.lien ? lienSite(sm.lien) : undefined} tabIndex={0} aria-current={sm.lien && sm.lien === chemin ? "page" : undefined}>{sm.texte}</a>
                         {!!sm.sous_menu?.length && (
                           <ul className="deroulant niveau3">
-                            {sm.sous_menu.filter((x: any) => x && existe(x.lien)).map((ss: any, k: number) => (
-                              <li key={k}><a href={lienSite(ss.lien)} aria-current={ss.lien === chemin ? "page" : undefined}>{ss.texte}</a></li>
+                            {sm.sous_menu.filter(Boolean).map((ss: any, k: number) => (
+                              <li key={k}><a href={lienSite(existe(ss.lien) ? ss.lien : sm.lien)} aria-current={ss.lien === chemin ? "page" : undefined}>{ss.texte}</a></li>
                             ))}
                           </ul>
                         )}
