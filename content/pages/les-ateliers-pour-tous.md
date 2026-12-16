@@ -5,6 +5,7 @@ sections:
 - _template: espaces
   style: cartes
   titre: 'Les ateliers pour tous en bref :'
+  alignement: gauche
   elements:
   - texte: '* **Mon Moment Magique (enfants et adultes)**'
     bouton_texte: Anne-Claude Garcia Vianin
