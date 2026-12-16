@@ -577,3 +577,4 @@ main section .carte-titre{display:table;margin-left:var(--ul-marge,auto);margin-
 .bouton.contour:hover,.espaces .carte .bouton.contour:hover{background:rgba(50,51,53,.14);color:var(--texte);border-color:var(--accent)}
 /* Pages légales : titres et espacements comme l'original */
 main section[style*="--aligne: left"] .riche h3{font-size:22px;margin:40px 0 24px}
+main section.centre p.boutons.colonne{margin-left:auto;margin-right:auto}
