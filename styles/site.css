@@ -503,7 +503,7 @@ main .riche li{line-height:1.5}
 main section :is(h1,h2,h3,h4,p,.riche,.carte,.liste-texte,.colonne,.texte-contenu){text-align:var(--aligne,center)}
 main section .boutons,main section p.boutons{justify-content:var(--aligne,center)}
 main section .riche :is(ul,ol){display:table;margin-left:var(--ul-marge,auto);margin-right:var(--ul-marge,auto);text-align:left}
-main section .questionnaire form :is(p,h3,.riche){text-align:left}
+main section.questionnaire form :is(p,h3,.riche){text-align:left}
 
 /* Trait sous les titres du menu : beige du site, plus épais */
 .menu>ul>li>a::before{height:3px;bottom:4px;border-radius:2px;background:var(--sable,#cfbda9)}
@@ -555,3 +555,25 @@ main section .carte-titre{display:table;margin-left:var(--ul-marge,auto);margin-
 .marque{margin-right:20px}.marque img{height:60px}
 .marque img{height:44px;mix-blend-mode:normal}
 .centre-image{object-fit:contain}
+
+/* Formulaire : champs comme sur le site d'origine */
+.q-carte textarea,.q-carte .q-ligne{background:transparent;border:1px solid var(--texte);border-radius:8px;padding:14px 16px;min-height:64px;outline:none;color:var(--texte)}
+.q-carte textarea:focus,.q-carte .q-ligne:focus{box-shadow:0 0 0 1px #fff inset,0 0 0 2px var(--texte)}
+.q-carte .q-invalide{border-color:#7a1f1f;box-shadow:0 0 0 1px #7a1f1f}
+.q-champ-erreur{margin:10px 0 0;color:#6b1515;font-weight:700;font-size:15px}
+.q-carte legend{margin-bottom:18px}
+.q-carte .fleches .prec{border:1px solid #fff;color:var(--texte);background:transparent}
+.q-carte .fleches .prec:disabled{border-color:rgba(255,255,255,.55);color:rgba(50,51,53,.45);opacity:1}
+.q-carte .fleches .suiv{background:#fff;border-color:#fff;transition:background .2s}
+.q-carte .fleches .suiv:hover{background:#e5e5e5;border-color:#e5e5e5}
+.q-carte .fleches .prec:not(:disabled):hover{background:rgba(255,255,255,.15)}
+
+/* Logo du menu : jamais écrasé */
+.marque{flex:none}
+.marque img{height:44px;width:auto;max-width:none;object-fit:contain}
+/* Boutons : contour gris au survol, noir qui grossit légèrement */
+.bouton{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.bouton:not(.contour):hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.05)}
+.bouton.contour:hover,.espaces .carte .bouton.contour:hover{background:rgba(50,51,53,.14);color:var(--texte);border-color:var(--accent)}
+/* Pages légales : titres et espacements comme l'original */
+main section[style*="--aligne: left"] .riche h3{font-size:22px;margin:40px 0 24px}

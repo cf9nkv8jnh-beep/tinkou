@@ -4,5 +4,7 @@ description: 'Mentions légales. Nom de l''entreprise : Tinkou Forme juridique :
 sections:
 - _template: texte
   titre: Mentions légales
-  contenu: "Nom de l'entreprise : Tinkou\n\nForme juridique : Entreprise indépendante\n\nAdresse du siège social : Rue de la Pelouse 2 - 1950 Sion\n\nNuméro de téléphone : 0786670832\n\nEmail : \n[info@tinkou.ch](mailto:info@tinkou.ch)\n\nResponsable de la publication : Véronica de Preux\n\nHébergeur du site : Jimdo GmbH - Stresemannstrasse 375, 22761 Hamburg, Allemagne"
+  alignement: gauche
+  contenu: "Nom de l'entreprise : Tinkou\\\nForme juridique : Entreprise indépendante\\\nAdresse du siège social : Rue de la Pelouse 2 - 1950 Sion\\\nNuméro de téléphone : 0786670832\\\nEmail : [info@tinkou.ch](mailto:info@tinkou.ch)\\\nResponsable de la publication : Véronica de Preux\\\nHébergeur du site : Jimdo GmbH - Stresemannstrasse 375, 22761 Hamburg, Allemagne\n\n&#x20;\n\n&#x20;\n\nCrédits photo: [Scott Webb](https://unsplash.com/@scottwebb) on [Unsplash](https://unsplash.com/)"
+  taille_titre: grand
 ---

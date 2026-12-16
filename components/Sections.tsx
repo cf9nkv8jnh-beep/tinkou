@@ -54,7 +54,7 @@ function Centre({ s }: { s: any }) {
       <div className="conteneur">
         {s.titre && <h2 className={"centre-titre" + classeTitre(s)} data-tina-field={tinaField(s, "titre")}>{s.titre}</h2>}
         <Riche o={s} champ="texte_haut" className={"colonne haut" + (s.centre_haut ? " aligne-centre" : "")} />
-        {s.manuscrit_actif && s.titre_manuscrit ? <TitreManuscrit s={s} /> : s.image && <img className="centre-image" src={img(s.image)} alt="" style={{ maxWidth: "min(100%, " + (s.largeur_image || 100) * 7.3 + "px)", maxHeight: Math.max(100, s.largeur_image || 100) * 5.48 + "px" }} data-tina-field={tinaField(s, "image")} />}
+        {s.manuscrit_actif && s.titre_manuscrit ? <TitreManuscrit s={s} /> : s.image && <img className="centre-image" src={img(s.image)} alt="" style={{ maxWidth: "min(100%, " + (s.largeur_image || 100) * 7.3 + "px)", maxHeight: Math.max(548, (s.largeur_image || 100) * 8.8) + "px" }} data-tina-field={tinaField(s, "image")} />}
         <Riche o={s} champ="texte" className={"colonne centre-texte" + (s.centre ? " aligne-centre" : "")} />
         <Boutons s={s} className={"colonne" + (s.centre ? " aligne-centre" : "")} />
       </div>

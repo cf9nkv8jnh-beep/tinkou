@@ -12,13 +12,20 @@ export default function Questionnaire({ s, style }: { s: any; style: any }) {
   const [etat, setEtat] = useState<"" | "envoi" | "ok" | "erreur">("");
   const q = questions[etape];
 
-  const changer = (v: any) => setRep({ ...rep, [etape]: v });
+  const changer = (v: any) => { setRep({ ...rep, [etape]: v }); setErreurChamp(""); };
   const basculer = (o: string) => {
     const liste: string[] = rep[etape] || [];
     changer(liste.includes(o) ? liste.filter((x) => x !== o) : [...liste, o]);
   };
   const vide = (i: number) => { const v = rep[i]; return v === undefined || v === "" || (Array.isArray(v) && !v.length); };
-  const bloque = q?.obligatoire && vide(etape);
+  const [erreurChamp, setErreurChamp] = useState("");
+  const emailValide = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
+  const verifier = () => {
+    if (!q) return "";
+    if ((q.obligatoire) && vide(etape)) return "Ce champ est obligatoire";
+    if (q.type === "email" && !vide(etape) && !emailValide(rep[etape])) return "Merci d'entrer une adresse e-mail valide";
+    return "";
+  };
 
   const envoyer = async () => {
     const donnees: Record<string, string> = { _subject: s.sujet_email || "Nouveau retour d'expérience", _template: "table", _captcha: "false" };
@@ -42,7 +49,7 @@ export default function Questionnaire({ s, style }: { s: any; style: any }) {
           {etat === "ok" ? (
             <p className="q-merci" data-tina-field={tinaField(s, "merci")}>{s.merci || "Merci pour votre retour !"}</p>
           ) : q ? (
-            <form onSubmit={(e) => { e.preventDefault(); if (bloque) return; etape < total - 1 ? setEtape(etape + 1) : envoyer(); }}>
+            <form noValidate onSubmit={(e) => { e.preventDefault(); const err = verifier(); setErreurChamp(err); if (err) return; etape < total - 1 ? setEtape(etape + 1) : envoyer(); }}>
               <div className="q-progression">
                 <div className="q-barre"><span style={{ width: `${((etape + 1) / total) * 100}%` }} /></div>
                 <span>{etape + 1} / {total}</span>
@@ -68,11 +75,13 @@ export default function Questionnaire({ s, style }: { s: any; style: any }) {
                 )}
                 {q.type === "texte" && <textarea rows={5} value={rep[etape] || ""} onChange={(e) => changer(e.target.value)} />}
                 {q.type === "ligne" && <input className="q-ligne" type="text" value={rep[etape] || ""} onChange={(e) => changer(e.target.value)} />}
+                {q.type === "email" && <input className={"q-ligne" + (erreurChamp ? " q-invalide" : "")} type="email" autoComplete="email" value={rep[etape] || ""} onChange={(e) => changer(e.target.value)} aria-invalid={!!erreurChamp} />}
+                {erreurChamp && <p className="q-champ-erreur" role="alert">{erreurChamp}</p>}
               </fieldset>
               {etat === "erreur" && <p className="q-erreur">L'envoi n'a pas fonctionné. Merci de réessayer plus tard.</p>}
               <div className="fleches">
-                <button type="button" className="prec" disabled={etape === 0} onClick={() => setEtape(etape - 1)}>Précédent</button>
-                <button type="submit" className="suiv" disabled={bloque || etat === "envoi"}>{etape < total - 1 ? "Suivant" : etat === "envoi" ? "Envoi…" : "Envoyer"}</button>
+                <button type="button" className="prec" disabled={etape === 0} onClick={() => { setErreurChamp(""); setEtape(etape - 1); }}>Précédent</button>
+                <button type="submit" className="suiv" disabled={etat === "envoi"}>{etape < total - 1 ? "Suivant" : etat === "envoi" ? "Envoi…" : "Envoyer"}</button>
               </div>
             </form>
           ) : (

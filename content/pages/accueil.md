@@ -56,15 +56,13 @@ sections:
   bouton_texte: La Halte-jeux
   bouton_lien: /la-halte-jeux-le-repit-parental/
   bouton_style: contour
-- _template: texte
-  disposition: encadree
-  contenu: '**Tinkou** a comme mission de soutenir et d''accompagner les enfants et les familles dans leur parentalité. Notre objectif est de leur offrir en un seul lieu, une solution de garde et de développement pour leurs enfants ainsi que des moments privilégiés avec eux, avec des professionnels et entre pairs. L''enfant et tout ce qui est en lien avec la parentalité sont au centre de nos intérêts.'
+- _template: centre
+  texte: '**Tinkou** a comme mission de soutenir et d''accompagner les enfants et les familles dans leur parentalité. Notre objectif est de leur offrir en un seul lieu, une solution de garde et de développement pour leurs enfants ainsi que des moments privilégiés avec eux, avec des professionnels et entre pairs. L''enfant et tout ce qui est en lien avec la parentalité sont au centre de nos intérêts.'
   image: /uploads/379830406-4-0-0-0.jpg
-  largeur_image: 89
-  image_a_gauche: false
+  largeur_image: 100
   couleur_fond: sable-clair
 - _template: centre
-  image: /uploads/379959078-141-0-141-0.jpg
+  image: /uploads/tinkou-definition-hd.png
   largeur_image: 130
 - _template: texte
   titre: Intervenants
@@ -88,30 +86,23 @@ sections:
     - Un atelier/cours pour adulte
     - Jardin d'enfants
     - Halte-jeux
-    - Un événement
-  - question: Comment avez-vous connu Tinkou ?
-    type: cases
-    options:
-    - Bouche-à-oreille
-    - Instagram
-    - Facebook
-    - Google
-    - Flyer ou affiche
-    - Autre
+  - question: Quel est le nom de l'atelier auquel vous avez participé ?
+    type: ligne
   - question: Quelle note donneriez-vous à votre expérience ?
     type: note
   - question: Qu'avez-vous le plus apprécié ?
     type: texte
   - question: Que pourrions-nous améliorer ?
     type: texte
+  - question: Adresse e-mail
+    type: email
+    obligatoire: true
   - question: Recommanderiez-vous Tinkou à vos proches ?
     type: choix
     options:
     - Oui, sans hésiter
     - Peut-être
     - Non
-  - question: Votre prénom ou e-mail (facultatif)
-    type: ligne
   email_reception: ''
   sujet_email: Nouveau retour d'expérience Tinkou
   merci: Merci beaucoup pour votre retour !
