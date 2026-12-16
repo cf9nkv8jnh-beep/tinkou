@@ -591,3 +591,4 @@ main section.espaces .carte p.boutons{justify-content:center}
 /* Liens du pied de page : comme le menu (trait beige épais au survol et sur la page ouverte) */
 .pied-liens a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;transition:text-decoration-color .2s ease,color .2s ease}
 .pied-liens a:hover,.pied-liens a[aria-current]{text-decoration-color:var(--sable,#cfbda9);text-decoration-thickness:3px}
+@media (min-width:761px){.deroulant li>a:hover,.deroulant li>a[aria-current]{text-decoration-thickness:1.5px;text-underline-offset:6px}}
