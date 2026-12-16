@@ -3,6 +3,7 @@ title: Le Jardin d'enfants Tinkou
 description: Le jardin d’enfants Tinkou
 sections:
 - _template: centre
+  alignement: gauche
   texte_haut: '## Le jardin d’enfants Tinkou'
   image: /uploads/540066663.jpg
   largeur_image: 100
@@ -53,6 +54,7 @@ sections:
   bouton2_lien: /le-jardin-d-enfants-tinkou/horaires-et-tarifs-jardin-d-enfants/
   bouton2_style: contour
 - _template: texte
+  alignement: gauche
   disposition: encadree
   titre: Youp'là bouge
   taille_titre: petit
@@ -81,6 +83,7 @@ sections:
   largeur_image: 62
   image_a_gauche: true
 - _template: espaces
+  alignement: gauche
   style: equipe
   titre: L'équipe éducative
   elements:
@@ -102,6 +105,7 @@ sections:
     image: /uploads/551019202.webp
   couleur_fond: sable-clair
 - _template: temoignages
+  alignement: gauche
   avis:
   - texte: '## Paroles de parents
 
@@ -154,6 +158,7 @@ sections:
 
       « Ce que j''aime dans le jardin d''enfants Tinkou, c''est que chaque enfant est vraiment respecté tel qu''il est. J''ai pu choisir le rythme d''intégration de mon enfant, sans pression, avec toute la bienveillance nécessaire. Je me sens en confiance et c''est rare pour moi de pouvoir dire ça d''une structure d''accueil.»'
 - _template: galerie
+  alignement: gauche
   titre: Le jardin d’enfants en images
   photos:
   - /uploads/426921979.jpg
@@ -177,10 +182,12 @@ sections:
   - /uploads/426926701.jpg
   - /uploads/426932429.jpg
 - _template: integration
+  alignement: gauche
   lien: https://vimeo.com/893080571
   ratio: 177.5001
   largeur_max: 504
 - _template: integration
+  alignement: gauche
   lien: https://www.instagram.com/reel/Cw0GVyRMxJ1/embed
   largeur_max: 660
   hauteur: 700
